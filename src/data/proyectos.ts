@@ -51,12 +51,13 @@ export const destacados: Proyecto[] = [
     media: { src: '/media/cronicas', tipo: 'video', alt: 'Marcando el progreso en una saga de Crónicas' },
   },
   {
-    nombre: 'Arcos',
-    resumen: 'Lo mismo que Crónicas, pero para animes: línea de tiempo, personajes y relaciones hasta el arco que hayas visto.',
-    tecnologias: ['Astro', 'React', 'd3-force'],
-    demo: 'https://jdmahecha1.github.io/arcos/',
-    codigo: 'https://github.com/jdmahecha1/arcos',
-    media: { src: '/media/arcos.webp', tipo: 'imagen', alt: 'Portada de Arcos con las cinco series' },
+    nombre: 'Último Bus',
+    resumen:
+      'Juego narrativo corto: la última noche de un conductor de bus bajo la lluvia, con siete pasajeros y cuatro finales. El arte y el sonido se generan en código, y las pruebas juegan la noche completa antes de publicar.',
+    tecnologias: ['Phaser 4', 'TypeScript', 'Web Audio', 'Playwright'],
+    demo: 'https://jdmahecha1.github.io/ultimo-bus/',
+    codigo: 'https://github.com/jdmahecha1/ultimo-bus',
+    media: { src: '/media/ultimo-bus', tipo: 'video', alt: 'El bus de la ruta 14 llega bajo la lluvia a la plaza de mercado, donde espera una pasajera' },
   },
 ];
 
@@ -68,6 +69,12 @@ export interface ProyectoCorto {
 }
 
 export const otros: ProyectoCorto[] = [
+  {
+    nombre: 'Arcos',
+    resumen: 'Lo mismo que Crónicas, pero para animes: línea de tiempo, personajes y relaciones hasta el arco que hayas visto.',
+    tecnologias: 'Astro, React, d3-force',
+    enlace: 'https://jdmahecha1.github.io/arcos/',
+  },
   {
     nombre: 'turnos-bot',
     resumen: 'Bot de Telegram que agenda citas en español con la API de Claude. El modelo propone y una persona confirma.',
