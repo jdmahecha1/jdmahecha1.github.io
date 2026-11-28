@@ -1,0 +1,184 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* Tokens: neutros zinc y un solo acento (verde esmeralda). */
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #18181b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #047857;
+  --accent-text: #ffffff;
+  --accent-soft: #ecfdf5;
+  --shadow: 0 1px 2px rgb(24 24 27 / 0.05), 0 8px 24px -12px rgb(24 24 27 / 0.12);
+  --radius: 10px;
+  --font: 'Geist Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --max: 1160px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --bg: #0c0c0e;
+    --surface: #151518;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --accent: #34d399;
+    --accent-text: #052e1f;
+    --accent-soft: #0f2a21;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-tema='oscuro'] {
+  --bg: #0c0c0e;
+  --surface: #151518;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #34d399;
+  --accent-text: #052e1f;
+  --accent-soft: #0f2a21;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+p {
+  margin: 0;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 640px) {
+  .contenedor {
+    padding: 0 16px;
+  }
+}
+
+.seccion {
+  padding: 88px 0;
+}
+.seccion h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin-bottom: 12px;
+}
+.intro {
+  color: var(--muted);
+  max-width: 62ch;
+  margin-bottom: 40px;
+}
+@media (max-width: 768px) {
+  .seccion {
+    padding: 64px 0;
+  }
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: 500 15px/1 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.boton:active {
+  transform: translateY(1px) scale(0.98);
+}
+.boton-principal {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.boton-principal:hover {
+  filter: brightness(1.08);
+}
+.boton-secundario {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.boton-secundario:hover {
+  border-color: var(--muted);
+}
+.boton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Aparición al hacer scroll (solo donde el navegador lo soporta y sin reducir movimiento). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .revelar {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,663 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Medio from '../components/Medio.astro';
+import { destacados, otros } from '../data/proyectos';
+
+const correo = 'dm901919@gmail.com';
+const github = 'https://github.com/jdmahecha1';
+const linkedin = 'https://www.linkedin.com/in/juan-mahecha-4b4b80306';
+const hojaDeVida = '/hoja-de-vida-juan-diego-mahecha.pdf';
+
+const habilidades = [
+  { grupo: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'PHP', 'HTML', 'CSS'] },
+  { grupo: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Angular', 'Node.js', 'Express'] },
+  { grupo: 'Datos', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
+  { grupo: 'Herramientas', items: ['Git', 'GitHub Actions', 'Docker', 'Vercel', 'Vitest', 'Playwright', 'pytest'] },
+];
+
+const formacion = [
+  { titulo: 'Tecnólogo en Análisis y Desarrollo de Software', lugar: 'SENA', fecha: 'Etapa lectiva hasta diciembre de 2026' },
+  { titulo: 'Ingeniería de Sistemas', lugar: 'Estudiante universitario', fecha: 'En curso' },
+  { titulo: 'Técnico en Sistemas', lugar: 'SENA', fecha: '2024' },
+];
+---
+
+<Base
+  titulo="Juan Diego Mahecha | Desarrollador web"
+  descripcion="Portafolio de Juan Diego Mahecha, desarrollador web y aprendiz SENA en Análisis y Desarrollo de Software. Proyectos con React, Next.js, TypeScript, Python y Supabase."
+>
+  <header class="nav">
+    <div class="contenedor nav-fila">
+      <a href="#inicio" class="marca">Juan Diego Mahecha</a>
+      <nav aria-label="Secciones">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-acciones">
+        <a href={github} class="icono-enlace" aria-label="GitHub"><Icon name="ph:github-logo" /></a>
+        <button class="icono-enlace" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+          <Icon name="ph:sun" class="sol" />
+          <Icon name="ph:moon" class="luna" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="contenedor hero">
+      <div class="hero-texto">
+        <h1>Juan Diego Mahecha</h1>
+        <p class="hero-sub">
+          Desarrollador web y aprendiz SENA de Análisis y Desarrollo de Software. Busco mi etapa productiva, en remoto, desde diciembre de 2026.
+        </p>
+        <div class="hero-botones">
+          <a class="boton boton-principal" href="#proyectos">Ver proyectos <Icon name="ph:arrow-down" /></a>
+          <a class="boton boton-secundario" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img class="captura captura-atras" src="/media/parques.jpg" alt="" width="960" height="664" fetchpriority="high" />
+        <img class="captura captura-frente" src="/media/turnos.webp" alt="" width="1280" height="800" />
+      </div>
+    </section>
+
+    <section id="proyectos" class="seccion">
+      <div class="contenedor">
+        <h2>Proyectos</h2>
+        <p class="intro">Todos están publicados: se pueden abrir y probar, y el código está en GitHub.</p>
+        <div class="bento">
+          {
+            destacados.map((p, i) => (
+              <article class:list={['tarjeta', 'revelar', i === 0 && 'tarjeta-grande']}>
+                <div class="tarjeta-media">
+                  <Medio media={p.media} />
+                </div>
+                <div class="tarjeta-cuerpo">
+                  <h3>{p.nombre}</h3>
+                  <p>{p.resumen}</p>
+                  <p class="mono">{p.tecnologias.join(', ')}</p>
+                  <div class="tarjeta-enlaces">
+                    {p.demo && (
+                      <a href={p.demo}>
+                        Abrir <Icon name="ph:arrow-up-right" />
+                      </a>
+                    )}
+                    <a href={p.codigo}>
+                      Código <Icon name="ph:github-logo" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="otros-titulo">Otros proyectos</h3>
+        <ul class="otros">
+          {
+            otros.map((p) => (
+              <li class="revelar">
+                <a href={p.enlace} class="otros-nombre">
+                  {p.nombre} <Icon name="ph:arrow-up-right" />
+                </a>
+                <p>{p.resumen}</p>
+                <p class="mono">{p.tecnologias}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="seccion sobre">
+      <div class="contenedor sobre-fila">
+        <div class="sobre-texto">
+          <h2>Sobre mí</h2>
+          <p>
+            Estudio Ingeniería de Sistemas y estoy terminando el tecnólogo en Análisis y Desarrollo de Software del SENA. Empecé haciendo la página de
+            deportes de mi colegio y desde entonces no he dejado de construir cosas.
+          </p>
+          <p>
+            Me gusta llevar un proyecto de principio a fin: diseñar la base de datos, programar la interfaz, escribir las pruebas y publicarlo. Uso
+            GitHub para todo, y en Umbral trabajo con otro desarrollador revisando los cambios del otro.
+          </p>
+          <p>Fuera del código también trabajé como ayudante de ruta en distribución de alimentos.</p>
+        </div>
+        <ol class="formacion" aria-label="Formación">
+          {
+            formacion.map((f) => (
+              <li>
+                <h3>{f.titulo}</h3>
+                <p>{f.lugar}</p>
+                <p class="mono">{f.fecha}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-habilidades">
+      <div class="contenedor">
+        <h2 id="titulo-habilidades">Con qué trabajo</h2>
+        <div class="habilidades">
+          {
+            habilidades.map((h) => (
+              <div class="habilidad revelar">
+                <h3>{h.grupo}</h3>
+                <ul>
+                  {h.items.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion contacto">
+      <div class="contenedor">
+        <h2>Contacto</h2>
+        <p class="intro">
+          Si tu empresa recibe aprendices SENA con contrato de aprendizaje, me encantaría conversar. Respondo el mismo día.
+        </p>
+        <a class="correo" href={`mailto:${correo}`}>{correo}</a>
+        <div class="contacto-botones">
+          <a class="boton boton-secundario" href={linkedin}><Icon name="ph:linkedin-logo" /> LinkedIn</a>
+          <a class="boton boton-secundario" href={github}><Icon name="ph:github-logo" /> GitHub</a>
+          <a class="boton boton-secundario" href={hojaDeVida} download><Icon name="ph:download-simple" /> Hoja de vida</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <p>© 2026 Juan Diego Mahecha</p>
+      <p>Hecho con Astro. <a href="https://github.com/jdmahecha1/jdmahecha1.github.io">Código del sitio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Tema: alterna claro/oscuro y lo recuerda en este navegador.
+    const boton = document.getElementById('tema');
+    boton?.addEventListener('click', () => {
+      const raiz = document.documentElement;
+      const oscuro = raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+      raiz.dataset.tema = oscuro ? 'claro' : 'oscuro';
+      try {
+        localStorage.setItem('tema', raiz.dataset.tema);
+      } catch {}
+    });
+
+    // Videos: solo se reproducen cuando se ven, y nunca si la persona pidió menos movimiento.
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+    if (!reducir && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entradas) => {
+          for (const e of entradas) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              v.preload = 'auto';
+              v.play().catch(() => {});
+            } else v.pause();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      videos.forEach((v) => obs.observe(v));
+    }
+  </script>
+</Base>
+
+<style>
+  /* Navegación */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-fila {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .marca {
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  nav a:hover {
+    color: var(--text);
+  }
+  .nav-acciones {
+    display: flex;
+    gap: 4px;
+  }
+  .icono-enlace {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .icono-enlace:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .icono-enlace svg {
+    width: 20px;
+    height: 20px;
+  }
+  .luna {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-tema='claro'])) .sol {
+      display: none;
+    }
+    :global(:root:not([data-tema='claro'])) .luna {
+      display: block;
+    }
+  }
+  :global(:root[data-tema='oscuro']) .sol {
+    display: none;
+  }
+  :global(:root[data-tema='oscuro']) .luna {
+    display: block;
+  }
+  @media (max-width: 640px) {
+    nav {
+      display: none;
+    }
+  }
+
+  /* Portada */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  .hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 5 / 4;
+  }
+  .captura {
+    position: absolute;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    object-position: top center;
+    background: var(--surface);
+  }
+  .captura-atras {
+    top: 0;
+    right: 0;
+    width: 82%;
+    aspect-ratio: 960 / 664;
+  }
+  .captura-frente {
+    left: 0;
+    bottom: 0;
+    width: 62%;
+    aspect-ratio: 16 / 10;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-texto > * {
+      animation: entrar 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero-texto > :nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    .hero-texto > :nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    .captura-atras {
+      animation: entrar 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .captura-frente {
+      animation: entrar 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (max-width: 880px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 48px;
+    }
+    .hero-sub {
+      max-width: none;
+    }
+  }
+
+  /* Proyectos: rejilla de 5 celdas (1 grande + 4) */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+  }
+  .tarjeta {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease;
+  }
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .tarjeta-grande {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .tarjeta-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .tarjeta-grande .tarjeta-media {
+    aspect-ratio: auto;
+    min-height: 340px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .tarjeta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 24px;
+    flex: 1;
+  }
+  .tarjeta-grande .tarjeta-cuerpo {
+    justify-content: center;
+    padding: 32px;
+  }
+  .tarjeta h3 {
+    font-size: 1.25rem;
+  }
+  .tarjeta-grande h3 {
+    font-size: 1.6rem;
+  }
+  .tarjeta-cuerpo > p:not(.mono) {
+    color: var(--muted);
+  }
+  .tarjeta-enlaces {
+    display: flex;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .tarjeta-enlaces a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .tarjeta-enlaces a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tarjeta-enlaces svg {
+    width: 16px;
+    height: 16px;
+  }
+  @media (max-width: 880px) {
+    .tarjeta,
+    .tarjeta-grande {
+      grid-column: span 6;
+    }
+    .tarjeta-grande {
+      display: flex;
+    }
+    .tarjeta-grande .tarjeta-media {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .tarjeta-grande .tarjeta-cuerpo {
+      padding: 22px 24px 24px;
+    }
+  }
+
+  /* Otros proyectos: dos columnas, sin tarjetas */
+  .otros-titulo {
+    font-size: 1.25rem;
+    margin: 64px 0 20px;
+  }
+  .otros {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 48px;
+  }
+  .otros li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .otros-nombre {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .otros-nombre:hover {
+    color: var(--accent);
+  }
+  .otros-nombre svg {
+    width: 16px;
+    height: 16px;
+  }
+  .otros p:not(.mono) {
+    color: var(--muted);
+  }
+  @media (max-width: 768px) {
+    .otros {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sobre mí */
+  .sobre {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+  .sobre-fila {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .sobre-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 62ch;
+  }
+  .sobre-texto p {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .formacion {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border-left: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .formacion li {
+    position: relative;
+  }
+  .formacion li::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+  }
+  .formacion h3 {
+    font-size: 1.05rem;
+  }
+  .formacion p:not(.mono) {
+    color: var(--muted);
+  }
+  @media (max-width: 880px) {
+    .sobre-fila {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  /* Habilidades: 4 grupos */
+  .habilidades {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .habilidad h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .habilidad ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .habilidad li {
+    font-size: 14px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+  @media (max-width: 880px) {
+    .habilidades {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .habilidades {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Contacto */
+  .contacto {
+    padding-bottom: 104px;
+  }
+  .correo {
+    display: inline-block;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .correo:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .contacto-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .pie {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pie-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>

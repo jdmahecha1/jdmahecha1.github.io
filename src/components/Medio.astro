@@ -1,0 +1,51 @@
+---
+import type { Media } from '../data/proyectos';
+
+interface Props {
+  media: Media;
+  /** El medio que se ve al cargar la página se descarga de inmediato. */
+  prioridad?: boolean;
+  class?: string;
+}
+const { media, prioridad = false, class: clase } = Astro.props;
+---
+
+{
+  media.tipo === 'video' ? (
+    <video
+      class:list={['medio', clase]}
+      muted
+      loop
+      playsinline
+      preload={prioridad ? 'auto' : 'none'}
+      poster={`${media.src}.jpg`}
+      aria-label={media.alt}
+      data-autoplay
+      width="960"
+      height="540"
+    >
+      <source src={`${media.src}.webm`} type="video/webm" />
+      <source src={`${media.src}.mp4`} type="video/mp4" />
+    </video>
+  ) : (
+    <img
+      class:list={['medio', clase]}
+      src={media.src}
+      alt={media.alt}
+      loading={prioridad ? 'eager' : 'lazy'}
+      decoding="async"
+      width="1280"
+      height="800"
+    />
+  )
+}
+
+<style>
+  .medio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    background: var(--line);
+  }
+</style>
