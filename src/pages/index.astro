@@ -70,7 +70,14 @@ const formacion = [
         <div class="bento">
           {
             destacados.map((p, i) => (
-              <article class:list={['tarjeta', 'revelar', i === 0 && 'tarjeta-grande']}>
+              <article
+                class:list={[
+                  'tarjeta',
+                  'revelar',
+                  // La primera es grande, y la última también si quedaría sola en su fila.
+                  (i === 0 || (i === destacados.length - 1 && i % 2 === 1)) && 'tarjeta-grande',
+                ]}
+              >
                 <div class="tarjeta-media">
                   <Medio media={p.media} />
                 </div>

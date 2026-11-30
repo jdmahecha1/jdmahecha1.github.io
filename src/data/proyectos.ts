@@ -59,6 +59,15 @@ export const destacados: Proyecto[] = [
     codigo: 'https://github.com/jdmahecha1/ultimo-bus',
     media: { src: '/media/ultimo-bus', tipo: 'video', alt: 'El bus de la ruta 14 llega bajo la lluvia a la plaza de mercado, donde espera una pasajera' },
   },
+  {
+    nombre: 'La 80',
+    resumen:
+      'Terror corto en primera persona: la primera noche cubriendo el turno de tu papá en una bomba de gasolina de carretera, con un cuaderno de reglas y cuatro finales. La bomba, los carros y el sonido se generan en código, con un filtro propio de consola vieja.',
+    tecnologias: ['Three.js', 'TypeScript', 'GLSL', 'Web Audio', 'Playwright'],
+    demo: 'https://jdmahecha1.github.io/la-80/',
+    codigo: 'https://github.com/jdmahecha1/la-80',
+    media: { src: '/media/la-80', tipo: 'video', alt: 'Saliendo de noche de la tienda de la bomba hacia los surtidores, donde está parqueado un camión de leche' },
+  },
 ];
 
 export interface ProyectoCorto {
