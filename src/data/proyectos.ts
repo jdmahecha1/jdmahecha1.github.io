@@ -27,6 +27,15 @@ export const destacados: Proyecto[] = [
     media: { src: '/media/umbral', tipo: 'video', alt: 'Partida de Umbral: el cazador ataca con la hoz a una horda en un bosque oscuro' },
   },
   {
+    nombre: 'Fiado',
+    resumen:
+      'El cuaderno de fiados de la tienda de barrio en el celular: quién debe, cuánto y desde cuándo, con un recordatorio por WhatsApp. Se instala como app, funciona sin internet y los datos no salen del teléfono.',
+    tecnologias: ['React', 'TypeScript', 'IndexedDB', 'PWA', 'Vitest', 'Playwright'],
+    demo: 'https://jdmahecha1.github.io/fiado/',
+    codigo: 'https://github.com/jdmahecha1/fiado',
+    media: { src: '/media/fiado', tipo: 'video', alt: 'Tres celulares con Fiado: la lista de quién debe, la cuenta de Don Jairo y un abono de 20 mil por Nequi' },
+  },
+  {
     nombre: 'Parqués online',
     resumen: 'El parqués colombiano contra bots o con amigos en línea. El mismo motor de reglas valida las jugadas en el navegador y en el servidor.',
     tecnologias: ['React', 'TypeScript', 'Supabase'],
