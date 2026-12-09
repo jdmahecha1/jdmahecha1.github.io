@@ -17,6 +17,7 @@
   --font: 'Geist Variable', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
   --max: 1160px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,6 +131,7 @@ p {
   border: 1px solid transparent;
   transition:
     transform 0.15s ease,
+    translate 0.4s var(--ease),
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
@@ -162,23 +164,27 @@ p {
   color: var(--muted);
 }
 
-/* Aparición al hacer scroll (solo donde el navegador lo soporta y sin reducir movimiento). */
+/*
+ * Aparición al hacer scroll: un IntersectionObserver marca .visible y fija --retraso,
+ * para que lo que entra a la vez aparezca en cascada. Sin JS o pidiendo menos
+ * movimiento, todo se ve desde el principio.
+ */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .revelar {
-      animation: revelar linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
+  .js .revelar:not(.visible) {
+    opacity: 0;
+  }
+  .js .revelar.visible {
+    animation: revelar 0.8s var(--ease) var(--retraso, 0ms) both;
   }
 }
+/* Con translate y no transform, para no pisar los efectos de hover que usan transform. */
 @keyframes revelar {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    translate: 0 28px;
   }
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
   }
 }

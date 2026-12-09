@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import Medio from '../components/Medio.astro';
+import Titulo from '../components/Titulo.astro';
 import { destacados, otros } from '../data/proyectos';
 
 const correo = 'dm901919@gmail.com';
@@ -15,6 +16,12 @@ const habilidades = [
   { grupo: 'Datos', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
   { grupo: 'Herramientas', items: ['Git', 'GitHub Actions', 'Docker', 'Vercel', 'Vitest', 'Playwright', 'pytest'] },
 ];
+
+// El nombre entra palabra por palabra en la portada.
+const nombre = ['Juan', 'Diego', 'Mahecha'];
+
+// Cinta de tecnologías bajo la portada (decorativa: la lista completa está en "Con qué trabajo").
+const cinta = ['React', 'TypeScript', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'Supabase', 'Phaser', 'Python', 'Playwright', 'GitHub Actions', 'Docker'];
 
 const formacion = [
   { titulo: 'Tecnólogo en Análisis y Desarrollo de Software', lugar: 'SENA', fecha: 'Etapa lectiva hasta diciembre de 2026' },
@@ -31,9 +38,9 @@ const formacion = [
     <div class="contenedor nav-fila">
       <a href="#inicio" class="marca">Juan Diego Mahecha</a>
       <nav aria-label="Secciones">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#proyectos" data-seccion>Proyectos</a>
+        <a href="#sobre-mi" data-seccion>Sobre mí</a>
+        <a href="#contacto" data-seccion>Contacto</a>
       </nav>
       <div class="nav-acciones">
         <a href={github} class="icono-enlace" aria-label="GitHub"><Icon name="ph:github-logo" /></a>
@@ -46,26 +53,62 @@ const formacion = [
   </header>
 
   <main id="inicio">
-    <section class="contenedor hero">
-      <div class="hero-texto">
-        <h1>Juan Diego Mahecha</h1>
-        <p class="hero-sub">
-          Desarrollador web y aprendiz SENA de Análisis y Desarrollo de Software. Busco mi etapa productiva, en remoto, desde diciembre de 2026.
-        </p>
-        <div class="hero-botones">
-          <a class="boton boton-principal" href="#proyectos">Ver proyectos <Icon name="ph:arrow-down" /></a>
-          <a class="boton boton-secundario" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a>
+    <section class="hero-marco">
+      <canvas class="malla" aria-hidden="true"></canvas>
+      <div class="contenedor hero">
+        <div class="hero-texto">
+          <h1 aria-label={nombre.join(' ')}>
+            {
+              nombre.map((palabra, i) => (
+                <>
+                  <span class="palabra" aria-hidden="true">
+                    <span style={`--i: ${i}`} data-descifrar={palabra}>
+                      {palabra}
+                    </span>
+                  </span>{' '}
+                </>
+              ))
+            }
+          </h1>
+          <p class="hero-sub">
+            Desarrollador web y aprendiz SENA de Análisis y Desarrollo de Software. Busco mi etapa productiva, en remoto, desde diciembre de 2026.
+          </p>
+          <div class="hero-botones">
+            <a class="boton boton-principal" href="#proyectos" data-magnetico>Ver proyectos <Icon name="ph:arrow-down" /></a>
+            <a class="boton boton-secundario" href={hojaDeVida} download data-magnetico>Hoja de vida <Icon name="ph:download-simple" /></a>
+          </div>
         </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img class="captura captura-atras" src="/media/parques.jpg" alt="" width="960" height="664" fetchpriority="high" />
-        <img class="captura captura-frente" src="/media/turnos.webp" alt="" width="1280" height="800" />
+        <div class="hero-visual" aria-hidden="true" data-inclinar>
+          <div class="capa capa-atras">
+            <img class="captura" src="/media/parques.jpg" alt="" width="960" height="664" fetchpriority="high" />
+          </div>
+          <div class="capa capa-frente">
+            <img class="captura" src="/media/turnos.webp" alt="" width="1280" height="800" />
+          </div>
+        </div>
       </div>
     </section>
 
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista">
+        {
+          [0, 1].map(() => (
+            <ul>
+              {cinta.map((t, i) => (
+                <li class:list={[i % 3 === 1 && 'hueca']}>
+                  {t}
+                  <Icon name="ph:asterisk-simple" />
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+
     <section id="proyectos" class="seccion">
       <div class="contenedor">
-        <h2>Proyectos</h2>
+        <Titulo texto="Proyectos" />
         <p class="intro">Todos están publicados: se pueden abrir y probar, y el código está en GitHub.</p>
         <div class="bento">
           {
@@ -121,7 +164,7 @@ const formacion = [
     <section id="sobre-mi" class="seccion sobre">
       <div class="contenedor sobre-fila">
         <div class="sobre-texto">
-          <h2>Sobre mí</h2>
+          <Titulo texto="Sobre mí" />
           <p>
             Estudio Ingeniería de Sistemas y estoy terminando el tecnólogo en Análisis y Desarrollo de Software del SENA. Empecé haciendo la página de
             deportes de mi colegio y desde entonces no he dejado de construir cosas.
@@ -132,10 +175,10 @@ const formacion = [
           </p>
           <p>Fuera del código también trabajé como ayudante de ruta en distribución de alimentos.</p>
         </div>
-        <ol class="formacion" aria-label="Formación">
+        <ol class="formacion trazo" aria-label="Formación">
           {
-            formacion.map((f) => (
-              <li>
+            formacion.map((f, i) => (
+              <li style={`--n: ${i}`}>
                 <h3>{f.titulo}</h3>
                 <p>{f.lugar}</p>
                 <p class="mono">{f.fecha}</p>
@@ -148,15 +191,15 @@ const formacion = [
 
     <section class="seccion" aria-labelledby="titulo-habilidades">
       <div class="contenedor">
-        <h2 id="titulo-habilidades">Con qué trabajo</h2>
+        <Titulo texto="Con qué trabajo" id="titulo-habilidades" />
         <div class="habilidades">
           {
             habilidades.map((h) => (
               <div class="habilidad revelar">
                 <h3>{h.grupo}</h3>
                 <ul>
-                  {h.items.map((i) => (
-                    <li>{i}</li>
+                  {h.items.map((item, n) => (
+                    <li style={`--n: ${n}`}>{item}</li>
                   ))}
                 </ul>
               </div>
@@ -168,15 +211,15 @@ const formacion = [
 
     <section id="contacto" class="seccion contacto">
       <div class="contenedor">
-        <h2>Contacto</h2>
+        <Titulo texto="Contacto" />
         <p class="intro">
           Si tu empresa recibe aprendices SENA con contrato de aprendizaje, me encantaría conversar. Respondo el mismo día.
         </p>
         <a class="correo" href={`mailto:${correo}`}>{correo}</a>
         <div class="contacto-botones">
-          <a class="boton boton-secundario" href={linkedin}><Icon name="ph:linkedin-logo" /> LinkedIn</a>
-          <a class="boton boton-secundario" href={github}><Icon name="ph:github-logo" /> GitHub</a>
-          <a class="boton boton-secundario" href={hojaDeVida} download><Icon name="ph:download-simple" /> Hoja de vida</a>
+          <a class="boton boton-secundario" href={linkedin} data-magnetico><Icon name="ph:linkedin-logo" /> LinkedIn</a>
+          <a class="boton boton-secundario" href={github} data-magnetico><Icon name="ph:github-logo" /> GitHub</a>
+          <a class="boton boton-secundario" href={hojaDeVida} download data-magnetico><Icon name="ph:download-simple" /> Hoja de vida</a>
         </div>
       </div>
     </section>
@@ -190,6 +233,8 @@ const formacion = [
   </footer>
 
   <script>
+    import '../scripts/animaciones';
+
     // Tema: alterna claro/oscuro y lo recuerda en este navegador.
     const boton = document.getElementById('tema');
     boton?.addEventListener('click', () => {
@@ -253,8 +298,62 @@ const formacion = [
     color: var(--muted);
     font-size: 15px;
   }
-  nav a:hover {
+  nav a {
+    position: relative;
+    padding-block: 6px;
+    transition: color 0.2s ease;
+  }
+  nav a:hover,
+  nav a.activo {
     color: var(--text);
+  }
+  /* Raya bajo la sección que se está leyendo. */
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  nav a.activo::after {
+    transform: scaleX(1);
+  }
+  /* Barra de lectura: avanza con el scroll de la página. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .nav::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        animation: lectura linear both;
+      }
+      /*
+       * La línea de tiempo va en una regla aparte: el minificador junta todo en el shorthand
+       * "animation", y Chrome descarta un shorthand que incluye la línea de tiempo.
+       */
+      :global(:root) .nav::after {
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes lectura {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
   .nav-acciones {
     display: flex;
@@ -282,6 +381,20 @@ const formacion = [
   .luna {
     display: none;
   }
+  /* El ícono del tema gira al aparecer (al cargar y al cambiar de modo). */
+  @media (prefers-reduced-motion: no-preference) {
+    .sol,
+    .luna {
+      animation: girar 0.5s var(--ease);
+    }
+  }
+  @keyframes girar {
+    from {
+      opacity: 0;
+      rotate: -90deg;
+      scale: 0.6;
+    }
+  }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-tema='claro'])) .sol {
       display: none;
@@ -302,8 +415,23 @@ const formacion = [
     }
   }
 
-  /* Portada */
+  /* Portada: la malla de puntos ocupa todo el ancho y se desvanece en los bordes. */
+  .hero-marco {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .malla {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    mask-image: radial-gradient(ellipse 75% 80% at 60% 45%, #000 35%, transparent 100%);
+  }
   .hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: 1.05fr 1fr;
     gap: 56px;
@@ -311,10 +439,31 @@ const formacion = [
     padding-top: 72px;
     padding-bottom: 72px;
   }
+  /* Luz verde muy suave detrás de las capturas. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4% 0 10% 38%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    filter: blur(48px);
+    pointer-events: none;
+  }
   .hero h1 {
     font-size: clamp(2.5rem, 5.4vw, 4.25rem);
     font-weight: 650;
     letter-spacing: -0.035em;
+  }
+  /* Cada palabra sube desde detrás de su propia máscara; el margen deja ver la cola de la g. */
+  .palabra {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    vertical-align: top;
+  }
+  .palabra > span {
+    display: inline-block;
   }
   .hero-sub {
     margin-top: 20px;
@@ -323,17 +472,49 @@ const formacion = [
     max-width: 34ch;
   }
   .hero-botones {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 32px;
   }
+  .boton-principal :global(svg) {
+    transition: translate 0.3s var(--ease);
+  }
+  .boton-principal:hover :global(svg) {
+    translate: 0 3px;
+  }
   .hero-visual {
     position: relative;
     aspect-ratio: 5 / 4;
+    perspective: 1400px;
+  }
+  /*
+   * Cada captura va en una capa: la capa se inclina con el puntero (transform) y se
+   * desplaza con el scroll (translate); la imagen hace la entrada. Así no se pisan.
+   */
+  .capa {
+    position: absolute;
+    transform: rotateY(calc(var(--px, 0) * var(--giro))) rotateX(calc(var(--py, 0) * var(--giro) * -1))
+      translate3d(calc(var(--px, 0) * var(--prof)), calc(var(--py, 0) * var(--prof)), 0);
+    transition: transform 0.6s var(--ease);
+  }
+  .capa-atras {
+    --giro: 5deg;
+    --prof: -10px;
+    top: 0;
+    right: 0;
+    width: 82%;
+  }
+  .capa-frente {
+    --giro: 9deg;
+    --prof: 18px;
+    left: 0;
+    bottom: 0;
+    width: 62%;
   }
   .captura {
-    position: absolute;
+    width: 100%;
     height: auto;
     border-radius: var(--radius);
     border: 1px solid var(--line);
@@ -342,43 +523,85 @@ const formacion = [
     object-position: top center;
     background: var(--surface);
   }
-  .captura-atras {
-    top: 0;
-    right: 0;
-    width: 82%;
+  .capa-atras .captura {
     aspect-ratio: 960 / 664;
   }
-  .captura-frente {
-    left: 0;
-    bottom: 0;
-    width: 62%;
+  .capa-frente .captura {
     aspect-ratio: 16 / 10;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-texto > * {
-      animation: entrar 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .palabra > span {
+      animation: subir 0.9s var(--ease) calc(0.1s + var(--i) * 0.09s) both;
+    }
+    .hero-texto > :not(h1) {
+      animation: entrar 0.8s var(--ease) both;
     }
     .hero-texto > :nth-child(2) {
-      animation-delay: 0.08s;
+      animation-delay: 0.4s;
     }
     .hero-texto > :nth-child(3) {
-      animation-delay: 0.16s;
+      animation-delay: 0.5s;
     }
-    .captura-atras {
-      animation: entrar 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .capa-atras .captura {
+      animation: entrar 1s 0.25s var(--ease) both;
     }
-    .captura-frente {
-      animation: entrar 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .capa-frente .captura {
+      animation: entrar 1s 0.45s var(--ease) both;
+    }
+    .hero::before {
+      animation: deriva 16s ease-in-out infinite alternate;
+    }
+    /* Al bajar, la captura de atrás se queda un poco atrás: da profundidad. */
+    @supports (animation-timeline: scroll()) {
+      .capa-atras {
+        animation: paralaje-atras linear both;
+      }
+      .capa-frente {
+        animation: paralaje-frente linear both;
+      }
+      /* En reglas aparte, por lo mismo que la barra de lectura. */
+      :global(:root) .capa {
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+      }
+    }
+  }
+  @keyframes subir {
+    from {
+      translate: 0 105%;
+    }
+    to {
+      translate: 0 0;
     }
   }
   @keyframes entrar {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      translate: 0 16px;
     }
     to {
       opacity: 1;
-      transform: none;
+      translate: 0 0;
+    }
+  }
+  @keyframes deriva {
+    from {
+      translate: -4% 3%;
+      scale: 0.95;
+    }
+    to {
+      translate: 5% -4%;
+      scale: 1.08;
+    }
+  }
+  @keyframes paralaje-atras {
+    to {
+      translate: 0 60px;
+    }
+  }
+  @keyframes paralaje-frente {
+    to {
+      translate: 0 -30px;
     }
   }
   @media (max-width: 880px) {
@@ -387,8 +610,72 @@ const formacion = [
       gap: 40px;
       padding-top: 48px;
     }
+    .hero::before {
+      inset: 45% 0 0 0;
+    }
     .hero-sub {
       max-width: none;
+    }
+  }
+
+  /* Cinta de tecnologías: se desliza sin fin y se detiene bajo el puntero. */
+  .cinta {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding: 22px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .cinta-pista {
+    display: flex;
+    width: max-content;
+  }
+  .cinta ul {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cinta li {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  /* Una de cada tres va solo con el contorno, para dar ritmo. */
+  .cinta li.hueca {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--muted);
+  }
+  .cinta :global(svg) {
+    width: 0.6em;
+    height: 0.6em;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cinta-pista {
+      animation: cinta 38s linear infinite;
+    }
+    .cinta:hover .cinta-pista {
+      animation-play-state: paused;
+    }
+    .cinta :global(svg) {
+      animation: girar-cinta 6s linear infinite;
+    }
+  }
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes girar-cinta {
+    to {
+      rotate: 1turn;
     }
   }
 
@@ -399,6 +686,7 @@ const formacion = [
     gap: 20px;
   }
   .tarjeta {
+    position: relative;
     grid-column: span 3;
     display: flex;
     flex-direction: column;
@@ -407,12 +695,58 @@ const formacion = [
     border-radius: var(--radius);
     overflow: hidden;
     transition:
-      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.25s ease;
+      transform 0.35s var(--ease),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
   }
   .tarjeta:hover {
-    transform: translateY(-3px);
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
     box-shadow: var(--shadow);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  }
+  /* Foco de luz que sigue al puntero (las coordenadas las pone el script). */
+  .tarjeta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .tarjeta:hover::after {
+    opacity: 1;
+  }
+  /* Borde iluminado bajo el puntero: un anillo de 1px recortado con máscara. */
+  .tarjeta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 70%);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .tarjeta:hover::before {
+    opacity: 1;
+  }
+  .tarjeta-media :global(.medio) {
+    transition: scale 0.8s var(--ease);
+  }
+  .tarjeta:hover .tarjeta-media :global(.medio) {
+    scale: 1.035;
   }
   .tarjeta-grande {
     grid-column: span 6;
@@ -472,6 +806,10 @@ const formacion = [
   .tarjeta-enlaces svg {
     width: 16px;
     height: 16px;
+    transition: translate 0.3s var(--ease);
+  }
+  .tarjeta-enlaces a:hover svg {
+    translate: 2px -2px;
   }
   @media (max-width: 880px) {
     .tarjeta,
@@ -526,6 +864,10 @@ const formacion = [
   .otros-nombre svg {
     width: 16px;
     height: 16px;
+    transition: translate 0.3s var(--ease);
+  }
+  .otros-nombre:hover svg {
+    translate: 2px -2px;
   }
   .otros p:not(.mono) {
     color: var(--muted);
@@ -558,13 +900,24 @@ const formacion = [
     font-size: 1.05rem;
   }
   .formacion {
+    position: relative;
     list-style: none;
     margin: 0;
-    padding: 0 0 0 20px;
-    border-left: 2px solid var(--line);
+    padding: 0 0 0 22px;
     display: flex;
     flex-direction: column;
     gap: 28px;
+  }
+  /* La línea de tiempo: se dibuja de arriba abajo al aparecer. */
+  .formacion::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--line) 70%);
+    transform-origin: top;
   }
   .formacion li {
     position: relative;
@@ -585,6 +938,26 @@ const formacion = [
   }
   .formacion p:not(.mono) {
     color: var(--muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .formacion:not(.visible)::before {
+      scale: 1 0;
+    }
+    :global(.js) .formacion:not(.visible) li {
+      opacity: 0;
+    }
+    :global(.js) .formacion:not(.visible) li::before {
+      scale: 0;
+    }
+    .formacion.visible::before {
+      transition: scale 1.2s var(--ease);
+    }
+    .formacion.visible li {
+      animation: revelar 0.7s var(--ease) calc(0.15s + var(--n) * 0.22s) both;
+    }
+    .formacion.visible li::before {
+      transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--n) * 0.22s);
+    }
   }
   @media (max-width: 880px) {
     .sobre-fila {
@@ -619,6 +992,34 @@ const formacion = [
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--text);
+    transition:
+      translate 0.25s var(--ease),
+      box-shadow 0.25s ease;
+  }
+  .habilidad li:hover {
+    translate: 0 -2px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  /* Las etiquetas salen una tras otra cuando aparece su grupo. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .habilidad:not(.visible) li {
+      opacity: 0;
+    }
+    .habilidad:global(.visible) li {
+      animation: etiqueta 0.5s var(--ease) calc(var(--retraso, 0ms) + 0.2s + var(--n) * 0.05s) both;
+    }
+  }
+  @keyframes etiqueta {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+      scale: 0.92;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
   }
   @media (max-width: 880px) {
     .habilidades {
@@ -636,17 +1037,20 @@ const formacion = [
     padding-bottom: 104px;
   }
   .correo {
-    display: inline-block;
+    display: inline;
     font-size: clamp(1.5rem, 4vw, 2.5rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--accent);
     text-decoration: none;
     word-break: break-all;
+    /* Subrayado que se dibuja de izquierda a derecha. */
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size 0.5s var(--ease);
   }
   .correo:hover {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+    background-size: 100% 2px;
   }
   .contacto-botones {
     display: flex;

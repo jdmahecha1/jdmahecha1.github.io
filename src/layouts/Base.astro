@@ -38,6 +38,8 @@ const persona = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(persona)} />
     <script is:inline>
+      // Marca que hay JavaScript, para esconder lo que aparece al hacer scroll solo si alguien lo va a mostrar.
+      document.documentElement.classList.add('js');
       // Aplica el tema elegido antes de pintar, para que no parpadee.
       try {
         const t = localStorage.getItem('tema');
