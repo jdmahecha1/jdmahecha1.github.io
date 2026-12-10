@@ -5,9 +5,11 @@ interface Props {
   media: Media;
   /** El medio que se ve al cargar la página se descarga de inmediato. */
   prioridad?: boolean;
+  /** Si otro script decide cuándo se reproduce (el panel del índice), no se reproduce solo al verse. */
+  controlado?: boolean;
   class?: string;
 }
-const { media, prioridad = false, class: clase } = Astro.props;
+const { media, prioridad = false, controlado = false, class: clase } = Astro.props;
 ---
 
 {
@@ -20,7 +22,7 @@ const { media, prioridad = false, class: clase } = Astro.props;
       preload={prioridad ? 'auto' : 'none'}
       poster={`${media.src}.jpg`}
       aria-label={media.alt}
-      data-autoplay
+      data-autoplay={controlado ? undefined : ''}
       width="960"
       height="540"
     >

@@ -1,0 +1,263 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import Medio from '../../components/Medio.astro';
+import { destacados, type Proyecto } from '../../data/proyectos';
+
+export function getStaticPaths() {
+  return destacados.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { proyecto: p, numero: i + 1, siguiente: destacados[(i + 1) % destacados.length] },
+  }));
+}
+
+interface Props {
+  proyecto: Proyecto;
+  numero: number;
+  siguiente: Proyecto;
+}
+const { proyecto: p, numero, siguiente } = Astro.props;
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base titulo={`${p.nombre} | Juan Diego Mahecha`} descripcion={p.resumen}>
+  <article class="caso" data-proyecto={p.slug}>
+    <header class="contenedor caso-cabeza">
+      <a href="/#trabajo" class="volver enlace"><Icon name="ph:arrow-left" /> Todo el trabajo</a>
+      <p class="etiqueta">{dos(numero)} / {dos(destacados.length)}</p>
+      <h1 style={`view-transition-name: titulo-${p.slug}`}>{p.nombre}</h1>
+      <p class="lead">{p.resumen}</p>
+
+      <dl class="meta">
+        <div>
+          <dt class="etiqueta">Tipo</dt>
+          <dd>{p.tipo}</dd>
+        </div>
+        <div>
+          <dt class="etiqueta">Año</dt>
+          <dd>{p.año}</dd>
+        </div>
+        <div>
+          <dt class="etiqueta">Rol</dt>
+          <dd>{p.rol}</dd>
+        </div>
+        <div>
+          <dt class="etiqueta">Enlaces</dt>
+          <dd class="enlaces">
+            {
+              p.demo && (
+                <a class="enlace" href={p.demo}>
+                  Abrir <Icon name="ph:arrow-up-right" />
+                </a>
+              )
+            }
+            <a class="enlace" href={p.codigo}>Código <Icon name="ph:arrow-up-right" /></a>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="contenedor">
+      <div class="caso-medio" style={`view-transition-name: medio-${p.slug}`}>
+        <Medio media={p.media} prioridad />
+      </div>
+    </div>
+
+    <section class="contenedor seccion" aria-labelledby="t-proyecto">
+      <h2 id="t-proyecto" class="etiqueta">El proyecto</h2>
+      <div class="cuerpo">
+        <p class="intro">{p.intro}</p>
+        <p class="mono">{p.tecnologias.join(' · ')}</p>
+      </div>
+    </section>
+
+    <section class="contenedor seccion" aria-labelledby="t-decisiones">
+      <h2 id="t-decisiones" class="etiqueta">Decisiones técnicas</h2>
+      <ol class="puntos">
+        {
+          p.puntos.map((punto, i) => (
+            <li>
+              <span class="mono">{dos(i + 1)}</span>
+              <h3>{punto.titulo}</h3>
+              <p>{punto.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="contenedor seccion" aria-labelledby="t-pruebas">
+      <h2 id="t-pruebas" class="etiqueta">Cómo se probó</h2>
+      <div class="cuerpo">
+        <p class="intro">{p.pruebas}</p>
+      </div>
+    </section>
+
+    <nav class="contenedor siguiente" aria-label="Siguiente proyecto">
+      <a href={`/trabajo/${siguiente.slug}/`}>
+        <span class="etiqueta">Siguiente proyecto</span>
+        <span class="siguiente-nombre">
+          {siguiente.nombre}
+          <Icon name="ph:arrow-right" />
+        </span>
+        <span class="siguiente-tipo">{siguiente.tipo}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .caso-cabeza {
+    padding-top: clamp(40px, 7vh, 72px);
+  }
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: clamp(40px, 8vh, 88px);
+  }
+  .volver:hover {
+    color: var(--text);
+  }
+  .caso-cabeza h1 {
+    margin-top: 14px;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    width: fit-content;
+  }
+  .lead {
+    margin-top: 22px;
+    max-width: 40ch;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 32px;
+    margin: clamp(40px, 6vh, 64px) 0 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .meta dd {
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+  .enlaces {
+    display: flex;
+    gap: 20px;
+  }
+  @media (max-width: 760px) {
+    .meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .caso-medio {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    background: var(--surface);
+  }
+
+  .seccion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 20px 56px;
+    padding-top: clamp(64px, 9vw, 112px);
+  }
+  .seccion > .etiqueta {
+    padding-top: 6px;
+  }
+  @media (max-width: 860px) {
+    .seccion {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cuerpo {
+    display: grid;
+    gap: 24px;
+  }
+  .intro {
+    font-size: clamp(1.15rem, 1.7vw, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  .puntos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+  }
+  .puntos li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 22px 0 36px;
+    border-top: 1px solid var(--line);
+  }
+  .puntos .mono {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .puntos h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .puntos p {
+    color: var(--muted);
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+  @media (max-width: 640px) {
+    .puntos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .siguiente {
+    padding-top: clamp(80px, 12vw, 160px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+  .siguiente a {
+    display: grid;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .siguiente-nombre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .siguiente-nombre svg {
+    width: 0.7em;
+    height: 0.7em;
+    transition: translate 0.5s var(--ease);
+  }
+  .siguiente a:hover .siguiente-nombre svg {
+    translate: 0.25em 0;
+  }
+  .siguiente-tipo {
+    color: var(--muted);
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import { Icon } from 'astro-icon/components';
 import '../styles/global.css';
 
 interface Props {
@@ -12,10 +14,11 @@ const persona = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Juan Diego Mahecha Martínez',
-  jobTitle: 'Desarrollador web, aprendiz SENA en Análisis y Desarrollo de Software',
-  url: url.href,
+  jobTitle: 'Desarrollador web y de videojuegos, aprendiz SENA en Análisis y Desarrollo de Software',
+  url: new URL('/', Astro.site).href,
   sameAs: ['https://github.com/jdmahecha1', 'https://www.linkedin.com/in/juan-mahecha-4b4b80306'],
 };
+const github = 'https://github.com/jdmahecha1';
 ---
 
 <!doctype html>
@@ -27,8 +30,7 @@ const persona = {
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={url.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={titulo} />
@@ -38,16 +40,151 @@ const persona = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(persona)} />
     <script is:inline>
-      // Marca que hay JavaScript, para esconder lo que aparece al hacer scroll solo si alguien lo va a mostrar.
-      document.documentElement.classList.add('js');
-      // Aplica el tema elegido antes de pintar, para que no parpadee.
-      try {
-        const t = localStorage.getItem('tema');
-        if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t;
-      } catch {}
+      // Aplica el tema elegido antes de pintar, y otra vez después de cada cambio de página.
+      (() => {
+        const aplicar = (doc) => {
+          try {
+            const t = localStorage.getItem('tema');
+            if (t === 'claro' || t === 'oscuro') doc.documentElement.dataset.tema = t;
+          } catch {}
+        };
+        aplicar(document);
+        document.addEventListener('astro:before-swap', (e) => aplicar(e.newDocument));
+      })();
     </script>
+    <ClientRouter />
   </head>
   <body>
-    <slot />
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="contenedor cabecera-fila">
+        <a href="/" class="marca">Juan Diego Mahecha</a>
+        <nav aria-label="Secciones">
+          <a href="/#trabajo">Trabajo</a>
+          <a href="/#sobre-mi" class="solo-ancho">Sobre mí</a>
+          <a href="/#contacto">Contacto</a>
+          <a href={github} class="solo-ancho">GitHub</a>
+          <button class="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+            <Icon name="ph:circle-half" />
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor pie-fila">
+        <p>© 2026 Juan Diego Mahecha</p>
+        <p><a class="enlace" href="https://github.com/jdmahecha1/jdmahecha1.github.io">Código de este sitio</a></p>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/sitio';
+    </script>
   </body>
 </html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 20;
+    padding: 10px 14px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .saltar:focus {
+    top: 12px;
+  }
+
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    view-transition-name: cabecera;
+  }
+  .cabecera-fila {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .marca {
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 14px;
+  }
+  nav a {
+    white-space: nowrap;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  nav a:hover {
+    color: var(--text);
+  }
+  .tema {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-right: -6px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      rotate 0.5s var(--ease);
+  }
+  .tema:hover {
+    color: var(--text);
+    rotate: 180deg;
+  }
+  .tema svg {
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 560px) {
+    nav {
+      gap: 18px;
+    }
+    .solo-ancho {
+      display: none;
+    }
+  }
+
+  .pie {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pie-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>

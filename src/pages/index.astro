@@ -2,1073 +2,536 @@
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import Medio from '../components/Medio.astro';
-import Titulo from '../components/Titulo.astro';
 import { destacados, otros } from '../data/proyectos';
 
 const correo = 'dm901919@gmail.com';
 const github = 'https://github.com/jdmahecha1';
 const linkedin = 'https://www.linkedin.com/in/juan-mahecha-4b4b80306';
 const hojaDeVida = '/hoja-de-vida-juan-diego-mahecha.pdf';
+const dos = (n: number) => String(n).padStart(2, '0');
 
 const habilidades = [
-  { grupo: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'PHP', 'HTML', 'CSS'] },
-  { grupo: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Angular', 'Node.js', 'Express'] },
-  { grupo: 'Datos', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
-  { grupo: 'Herramientas', items: ['Git', 'GitHub Actions', 'Docker', 'Vercel', 'Vitest', 'Playwright', 'pytest'] },
+  { grupo: 'Lenguajes', items: 'TypeScript, JavaScript, Python, SQL, PHP, GLSL' },
+  { grupo: 'Web', items: 'React, Next.js, Astro, Node.js, Angular, PWA' },
+  { grupo: 'Juegos y gráficos', items: 'Phaser, Three.js, Godot, Web Audio, shaders' },
+  { grupo: 'Datos', items: 'PostgreSQL, Supabase, IndexedDB, MySQL' },
+  { grupo: 'Calidad', items: 'Vitest, Playwright, fast-check, pytest, GitHub Actions' },
 ];
 
-// El nombre entra palabra por palabra en la portada.
-const nombre = ['Juan', 'Diego', 'Mahecha'];
-
-// Cinta de tecnologías bajo la portada (decorativa: la lista completa está en "Con qué trabajo").
-const cinta = ['React', 'TypeScript', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'Supabase', 'Phaser', 'Python', 'Playwright', 'GitHub Actions', 'Docker'];
-
 const formacion = [
-  { titulo: 'Tecnólogo en Análisis y Desarrollo de Software', lugar: 'SENA', fecha: 'Etapa lectiva hasta diciembre de 2026' },
+  { titulo: 'Tecnólogo en Análisis y Desarrollo de Software', lugar: 'SENA', fecha: 'Etapa lectiva terminada' },
   { titulo: 'Ingeniería de Sistemas', lugar: 'Estudiante universitario', fecha: 'En curso' },
   { titulo: 'Técnico en Sistemas', lugar: 'SENA', fecha: '2024' },
 ];
 ---
 
 <Base
-  titulo="Juan Diego Mahecha | Desarrollador web"
-  descripcion="Portafolio de Juan Diego Mahecha, desarrollador web y aprendiz SENA en Análisis y Desarrollo de Software. Proyectos con React, Next.js, TypeScript, Python y Supabase."
+  titulo="Juan Diego Mahecha | Desarrollo web y videojuegos"
+  descripcion="Portafolio de Juan Diego Mahecha: apps web y juegos para el navegador, con pruebas de punta a punta. Aprendiz SENA en Análisis y Desarrollo de Software."
 >
-  <header class="nav">
-    <div class="contenedor nav-fila">
-      <a href="#inicio" class="marca">Juan Diego Mahecha</a>
-      <nav aria-label="Secciones">
-        <a href="#proyectos" data-seccion>Proyectos</a>
-        <a href="#sobre-mi" data-seccion>Sobre mí</a>
-        <a href="#contacto" data-seccion>Contacto</a>
-      </nav>
-      <div class="nav-acciones">
-        <a href={github} class="icono-enlace" aria-label="GitHub"><Icon name="ph:github-logo" /></a>
-        <button class="icono-enlace" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
-          <Icon name="ph:sun" class="sol" />
-          <Icon name="ph:moon" class="luna" />
-        </button>
+  <section class="contenedor portada">
+    <p class="estado"><span class="punto" aria-hidden="true"></span> Disponible para la etapa productiva, en remoto</p>
+    <h1>
+      Apps web y juegos para el navegador, <span class="tenue">de la base de datos al último sonido.</span>
+    </h1>
+    <div class="portada-pie">
+      <p>
+        Soy Juan Diego, aprendiz SENA de Análisis y Desarrollo de Software y estudiante de Ingeniería de Sistemas. Todo lo que publico tiene
+        pruebas automáticas y se puede abrir con un clic.
+      </p>
+      <div class="acciones">
+        <a class="boton" href="#trabajo">Ver trabajo <Icon name="ph:arrow-down" /></a>
+        <a class="enlace" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="inicio">
-    <section class="hero-marco">
-      <canvas class="malla" aria-hidden="true"></canvas>
-      <div class="contenedor hero">
-        <div class="hero-texto">
-          <h1 aria-label={nombre.join(' ')}>
-            {
-              nombre.map((palabra, i) => (
-                <>
-                  <span class="palabra" aria-hidden="true">
-                    <span style={`--i: ${i}`} data-descifrar={palabra}>
-                      {palabra}
-                    </span>
-                  </span>{' '}
-                </>
-              ))
-            }
-          </h1>
-          <p class="hero-sub">
-            Desarrollador web y aprendiz SENA de Análisis y Desarrollo de Software. Busco mi etapa productiva, en remoto, desde diciembre de 2026.
-          </p>
-          <div class="hero-botones">
-            <a class="boton boton-principal" href="#proyectos" data-magnetico>Ver proyectos <Icon name="ph:arrow-down" /></a>
-            <a class="boton boton-secundario" href={hojaDeVida} download data-magnetico>Hoja de vida <Icon name="ph:download-simple" /></a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true" data-inclinar>
-          <div class="capa capa-atras">
-            <img class="captura" src="/media/parques.jpg" alt="" width="960" height="664" fetchpriority="high" />
-          </div>
-          <div class="capa capa-frente">
-            <img class="captura" src="/media/turnos.webp" alt="" width="1280" height="800" />
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="trabajo" class="contenedor trabajo" aria-labelledby="titulo-trabajo">
+    <div class="cabeza-seccion">
+      <h2 id="titulo-trabajo" class="etiqueta">Trabajo seleccionado</h2>
+      <p class="etiqueta">{dos(destacados.length)} proyectos</p>
+    </div>
 
-    <div class="cinta" aria-hidden="true">
-      <div class="cinta-pista">
+    <div class="indice">
+      <ol class="lista" data-indice>
         {
-          [0, 1].map(() => (
-            <ul>
-              {cinta.map((t, i) => (
-                <li class:list={[i % 3 === 1 && 'hueca']}>
-                  {t}
-                  <Icon name="ph:asterisk-simple" />
-                </li>
-              ))}
-            </ul>
-          ))
-        }
-      </div>
-    </div>
-
-    <section id="proyectos" class="seccion">
-      <div class="contenedor">
-        <Titulo texto="Proyectos" />
-        <p class="intro">Todos están publicados: se pueden abrir y probar, y el código está en GitHub.</p>
-        <div class="bento">
-          {
-            destacados.map((p, i) => (
-              <article
-                class:list={[
-                  'tarjeta',
-                  'revelar',
-                  // La primera es grande, y la última también si quedaría sola en su fila.
-                  (i === 0 || (i === destacados.length - 1 && i % 2 === 1)) && 'tarjeta-grande',
-                ]}
-              >
-                <div class="tarjeta-media">
+          destacados.map((p, i) => (
+            <li>
+              <a href={`/trabajo/${p.slug}/`} class:list={['fila', i === 0 && 'activa']} data-slug={p.slug} data-stack={p.tecnologias.join(' · ')}>
+                <div class="fila-medio" style={`--vt: medio-${p.slug}`}>
                   <Medio media={p.media} />
                 </div>
-                <div class="tarjeta-cuerpo">
-                  <h3>{p.nombre}</h3>
-                  <p>{p.resumen}</p>
-                  <p class="mono">{p.tecnologias.join(', ')}</p>
-                  <div class="tarjeta-enlaces">
-                    {p.demo && (
-                      <a href={p.demo}>
-                        Abrir <Icon name="ph:arrow-up-right" />
-                      </a>
-                    )}
-                    <a href={p.codigo}>
-                      Código <Icon name="ph:github-logo" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
+                <span class="num mono">{dos(i + 1)}</span>
+                <span class="nombre" style={`view-transition-name: titulo-${p.slug}`}>
+                  {p.nombre}
+                </span>
+                <span class="tipo">{p.tipo}</span>
+                <span class="flecha" aria-hidden="true">
+                  <Icon name="ph:arrow-right" />
+                </span>
+                <span class="resumen">{p.resumen}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
 
-        <h3 class="otros-titulo">Otros proyectos</h3>
-        <ul class="otros">
+      <div class="panel" data-panel aria-hidden="true">
+        <div class="panel-marco">
           {
-            otros.map((p) => (
-              <li class="revelar">
-                <a href={p.enlace} class="otros-nombre">
-                  {p.nombre} <Icon name="ph:arrow-up-right" />
-                </a>
-                <p>{p.resumen}</p>
-                <p class="mono">{p.tecnologias}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="sobre-mi" class="seccion sobre">
-      <div class="contenedor sobre-fila">
-        <div class="sobre-texto">
-          <Titulo texto="Sobre mí" />
-          <p>
-            Estudio Ingeniería de Sistemas y estoy terminando el tecnólogo en Análisis y Desarrollo de Software del SENA. Empecé haciendo la página de
-            deportes de mi colegio y desde entonces no he dejado de construir cosas.
-          </p>
-          <p>
-            Me gusta llevar un proyecto de principio a fin: diseñar la base de datos, programar la interfaz, escribir las pruebas y publicarlo. Uso
-            GitHub para todo, y en Umbral trabajo con otro desarrollador revisando los cambios del otro.
-          </p>
-          <p>Fuera del código también trabajé como ayudante de ruta en distribución de alimentos.</p>
-        </div>
-        <ol class="formacion trazo" aria-label="Formación">
-          {
-            formacion.map((f, i) => (
-              <li style={`--n: ${i}`}>
-                <h3>{f.titulo}</h3>
-                <p>{f.lugar}</p>
-                <p class="mono">{f.fecha}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <section class="seccion" aria-labelledby="titulo-habilidades">
-      <div class="contenedor">
-        <Titulo texto="Con qué trabajo" id="titulo-habilidades" />
-        <div class="habilidades">
-          {
-            habilidades.map((h) => (
-              <div class="habilidad revelar">
-                <h3>{h.grupo}</h3>
-                <ul>
-                  {h.items.map((item, n) => (
-                    <li style={`--n: ${n}`}>{item}</li>
-                  ))}
-                </ul>
+            destacados.map((p, i) => (
+              <div class:list={['panel-medio', i === 0 && 'activo']} data-medio={p.slug} style={`--vt: medio-${p.slug}`}>
+                <Medio media={p.media} controlado prioridad={i === 0} />
               </div>
             ))
           }
         </div>
+        <p class="panel-pie mono" data-pie>{destacados[0]?.tecnologias.join(' · ')}</p>
       </div>
-    </section>
-
-    <section id="contacto" class="seccion contacto">
-      <div class="contenedor">
-        <Titulo texto="Contacto" />
-        <p class="intro">
-          Si tu empresa recibe aprendices SENA con contrato de aprendizaje, me encantaría conversar. Respondo el mismo día.
-        </p>
-        <a class="correo" href={`mailto:${correo}`}>{correo}</a>
-        <div class="contacto-botones">
-          <a class="boton boton-secundario" href={linkedin} data-magnetico><Icon name="ph:linkedin-logo" /> LinkedIn</a>
-          <a class="boton boton-secundario" href={github} data-magnetico><Icon name="ph:github-logo" /> GitHub</a>
-          <a class="boton boton-secundario" href={hojaDeVida} download data-magnetico><Icon name="ph:download-simple" /> Hoja de vida</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="pie">
-    <div class="contenedor pie-fila">
-      <p>© 2026 Juan Diego Mahecha</p>
-      <p>Hecho con Astro. <a href="https://github.com/jdmahecha1/jdmahecha1.github.io">Código del sitio</a></p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    import '../scripts/animaciones';
+  <section class="contenedor bloque" aria-labelledby="titulo-otros">
+    <h2 id="titulo-otros" class="etiqueta">Otros proyectos</h2>
+    <ul class="otros">
+      {
+        otros.map((p) => (
+          <li>
+            <a href={p.enlace} class="enlace otros-nombre">
+              {p.nombre}
+            </a>
+            <p>{p.resumen}</p>
+            <p class="mono">{p.tecnologias}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-    // Tema: alterna claro/oscuro y lo recuerda en este navegador.
-    const boton = document.getElementById('tema');
-    boton?.addEventListener('click', () => {
-      const raiz = document.documentElement;
-      const oscuro = raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
-      raiz.dataset.tema = oscuro ? 'claro' : 'oscuro';
-      try {
-        localStorage.setItem('tema', raiz.dataset.tema);
-      } catch {}
-    });
+  <section id="sobre-mi" class="contenedor bloque" aria-labelledby="titulo-sobre">
+    <h2 id="titulo-sobre" class="etiqueta">Sobre mí</h2>
+    <div class="sobre">
+      <p class="sobre-lead">
+        Me gusta llevar un proyecto de principio a fin: diseñar la base de datos, programar la interfaz, escribir las pruebas y publicarlo.
+      </p>
+      <div class="sobre-texto">
+        <p>
+          Estudio Ingeniería de Sistemas y terminé la etapa lectiva del tecnólogo en Análisis y Desarrollo de Software del SENA. Empecé haciendo la
+          página de deportes de mi colegio y desde entonces no he dejado de construir cosas.
+        </p>
+        <p>
+          Hago tanto aplicaciones web como juegos, y en los dos casos trabajo igual: la lógica separada de la interfaz, pruebas automáticas y
+          publicación solo cuando todo pasa. En Umbral trabajo con otro desarrollador, revisando los cambios del otro por pull request.
+        </p>
+        <p>Fuera del código también trabajé como ayudante de ruta en distribución de alimentos.</p>
+      </div>
 
-    // Videos: solo se reproducen cuando se ven, y nunca si la persona pidió menos movimiento.
-    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
-    if (!reducir && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entradas) => {
-          for (const e of entradas) {
-            const v = e.target as HTMLVideoElement;
-            if (e.isIntersecting) {
-              v.preload = 'auto';
-              v.play().catch(() => {});
-            } else v.pause();
-          }
-        },
-        { threshold: 0.35 },
-      );
-      videos.forEach((v) => obs.observe(v));
-    }
-  </script>
+      <dl class="filas-datos" aria-label="Formación">
+        {
+          formacion.map((f) => (
+            <div>
+              <dt>{f.titulo}</dt>
+              <dd>{f.lugar}</dd>
+              <dd class="mono">{f.fecha}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="contenedor bloque" aria-labelledby="titulo-habilidades">
+    <h2 id="titulo-habilidades" class="etiqueta">Con qué trabajo</h2>
+    <dl class="filas-datos habilidades">
+      {
+        habilidades.map((h) => (
+          <div>
+            <dt>{h.grupo}</dt>
+            <dd>{h.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section id="contacto" class="contenedor bloque contacto" aria-labelledby="titulo-contacto">
+    <h2 id="titulo-contacto" class="etiqueta">Contacto</h2>
+    <div>
+      <p class="contacto-lead">Si tu empresa recibe aprendices SENA con contrato de aprendizaje, me encantaría conversar. Respondo el mismo día.</p>
+      <a class="correo enlace" href={`mailto:${correo}`}>{correo}</a>
+      <ul class="redes">
+        <li><a class="enlace" href={linkedin}>LinkedIn <Icon name="ph:arrow-up-right" /></a></li>
+        <li><a class="enlace" href={github}>GitHub <Icon name="ph:arrow-up-right" /></a></li>
+        <li><a class="enlace" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a></li>
+      </ul>
+    </div>
+  </section>
 </Base>
 
 <style>
-  /* Navegación */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-fila {
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .marca {
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  nav {
-    display: flex;
-    gap: 28px;
-  }
-  nav a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 15px;
-  }
-  nav a {
-    position: relative;
-    padding-block: 6px;
-    transition: color 0.2s ease;
-  }
-  nav a:hover,
-  nav a.activo {
-    color: var(--text);
-  }
-  /* Raya bajo la sección que se está leyendo. */
-  nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s var(--ease);
-  }
-  nav a.activo::after {
-    transform: scaleX(1);
-  }
-  /* Barra de lectura: avanza con el scroll de la página. */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .nav::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -1px;
-        height: 2px;
-        background: var(--accent);
-        transform-origin: left;
-        animation: lectura linear both;
-      }
-      /*
-       * La línea de tiempo va en una regla aparte: el minificador junta todo en el shorthand
-       * "animation", y Chrome descarta un shorthand que incluye la línea de tiempo.
-       */
-      :global(:root) .nav::after {
-        animation-timeline: scroll(root);
-      }
-    }
-  }
-  @keyframes lectura {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  .nav-acciones {
-    display: flex;
-    gap: 4px;
-  }
-  .icono-enlace {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .icono-enlace:hover {
-    color: var(--text);
-    background: var(--surface);
-  }
-  .icono-enlace svg {
-    width: 20px;
-    height: 20px;
-  }
-  .luna {
-    display: none;
-  }
-  /* El ícono del tema gira al aparecer (al cargar y al cambiar de modo). */
-  @media (prefers-reduced-motion: no-preference) {
-    .sol,
-    .luna {
-      animation: girar 0.5s var(--ease);
-    }
-  }
-  @keyframes girar {
-    from {
-      opacity: 0;
-      rotate: -90deg;
-      scale: 0.6;
-    }
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-tema='claro'])) .sol {
-      display: none;
-    }
-    :global(:root:not([data-tema='claro'])) .luna {
-      display: block;
-    }
-  }
-  :global(:root[data-tema='oscuro']) .sol {
-    display: none;
-  }
-  :global(:root[data-tema='oscuro']) .luna {
-    display: block;
-  }
-  @media (max-width: 640px) {
-    nav {
-      display: none;
-    }
-  }
-
-  /* Portada: la malla de puntos ocupa todo el ancho y se desvanece en los bordes. */
-  .hero-marco {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .malla {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    mask-image: radial-gradient(ellipse 75% 80% at 60% 45%, #000 35%, transparent 100%);
-  }
-  .hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 56px;
-    align-items: center;
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
-  /* Luz verde muy suave detrás de las capturas. */
-  .hero::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 4% 0 10% 38%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-    filter: blur(48px);
-    pointer-events: none;
-  }
-  .hero h1 {
-    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-  }
-  /* Cada palabra sube desde detrás de su propia máscara; el margen deja ver la cola de la g. */
-  .palabra {
-    display: inline-block;
-    overflow: hidden;
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
-    vertical-align: top;
-  }
-  .palabra > span {
-    display: inline-block;
-  }
-  .hero-sub {
-    margin-top: 20px;
-    font-size: 1.2rem;
-    color: var(--muted);
-    max-width: 34ch;
-  }
-  .hero-botones {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-  }
-  .boton-principal :global(svg) {
-    transition: translate 0.3s var(--ease);
-  }
-  .boton-principal:hover :global(svg) {
-    translate: 0 3px;
-  }
-  .hero-visual {
-    position: relative;
-    aspect-ratio: 5 / 4;
-    perspective: 1400px;
-  }
-  /*
-   * Cada captura va en una capa: la capa se inclina con el puntero (transform) y se
-   * desplaza con el scroll (translate); la imagen hace la entrada. Así no se pisan.
-   */
-  .capa {
-    position: absolute;
-    transform: rotateY(calc(var(--px, 0) * var(--giro))) rotateX(calc(var(--py, 0) * var(--giro) * -1))
-      translate3d(calc(var(--px, 0) * var(--prof)), calc(var(--py, 0) * var(--prof)), 0);
-    transition: transform 0.6s var(--ease);
-  }
-  .capa-atras {
-    --giro: 5deg;
-    --prof: -10px;
-    top: 0;
-    right: 0;
-    width: 82%;
-  }
-  .capa-frente {
-    --giro: 9deg;
-    --prof: 18px;
-    left: 0;
-    bottom: 0;
-    width: 62%;
-  }
-  .captura {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-    object-fit: cover;
-    object-position: top center;
-    background: var(--surface);
-  }
-  .capa-atras .captura {
-    aspect-ratio: 960 / 664;
-  }
-  .capa-frente .captura {
-    aspect-ratio: 16 / 10;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .palabra > span {
-      animation: subir 0.9s var(--ease) calc(0.1s + var(--i) * 0.09s) both;
-    }
-    .hero-texto > :not(h1) {
-      animation: entrar 0.8s var(--ease) both;
-    }
-    .hero-texto > :nth-child(2) {
-      animation-delay: 0.4s;
-    }
-    .hero-texto > :nth-child(3) {
-      animation-delay: 0.5s;
-    }
-    .capa-atras .captura {
-      animation: entrar 1s 0.25s var(--ease) both;
-    }
-    .capa-frente .captura {
-      animation: entrar 1s 0.45s var(--ease) both;
-    }
-    .hero::before {
-      animation: deriva 16s ease-in-out infinite alternate;
-    }
-    /* Al bajar, la captura de atrás se queda un poco atrás: da profundidad. */
-    @supports (animation-timeline: scroll()) {
-      .capa-atras {
-        animation: paralaje-atras linear both;
-      }
-      .capa-frente {
-        animation: paralaje-frente linear both;
-      }
-      /* En reglas aparte, por lo mismo que la barra de lectura. */
-      :global(:root) .capa {
-        animation-timeline: scroll(root);
-        animation-range: 0 90vh;
-      }
-    }
-  }
-  @keyframes subir {
-    from {
-      translate: 0 105%;
-    }
-    to {
-      translate: 0 0;
-    }
-  }
-  @keyframes entrar {
-    from {
-      opacity: 0;
-      translate: 0 16px;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-  @keyframes deriva {
-    from {
-      translate: -4% 3%;
-      scale: 0.95;
-    }
-    to {
-      translate: 5% -4%;
-      scale: 1.08;
-    }
-  }
-  @keyframes paralaje-atras {
-    to {
-      translate: 0 60px;
-    }
-  }
-  @keyframes paralaje-frente {
-    to {
-      translate: 0 -30px;
-    }
-  }
-  @media (max-width: 880px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding-top: 48px;
-    }
-    .hero::before {
-      inset: 45% 0 0 0;
-    }
-    .hero-sub {
-      max-width: none;
-    }
-  }
-
-  /* Cinta de tecnologías: se desliza sin fin y se detiene bajo el puntero. */
-  .cinta {
-    overflow: hidden;
-    border-block: 1px solid var(--line);
-    padding: 22px 0;
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .cinta-pista {
-    display: flex;
-    width: max-content;
-  }
-  .cinta ul {
-    display: flex;
-    flex: none;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .cinta li {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    padding-right: 28px;
-    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
-    font-weight: 650;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-    color: var(--text);
-  }
-  /* Una de cada tres va solo con el contorno, para dar ritmo. */
-  .cinta li.hueca {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--muted);
-  }
-  .cinta :global(svg) {
-    width: 0.6em;
-    height: 0.6em;
-    color: var(--accent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .cinta-pista {
-      animation: cinta 38s linear infinite;
-    }
-    .cinta:hover .cinta-pista {
-      animation-play-state: paused;
-    }
-    .cinta :global(svg) {
-      animation: girar-cinta 6s linear infinite;
-    }
-  }
-  @keyframes cinta {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes girar-cinta {
-    to {
-      rotate: 1turn;
-    }
-  }
-
-  /* Proyectos: rejilla de 5 celdas (1 grande + 4) */
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
-  }
-  .tarjeta {
-    position: relative;
-    grid-column: span 3;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition:
-      transform 0.35s var(--ease),
-      box-shadow 0.35s ease,
-      border-color 0.35s ease;
-  }
-  .tarjeta:hover {
-    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-    box-shadow: var(--shadow);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  }
-  /* Foco de luz que sigue al puntero (las coordenadas las pone el script). */
-  .tarjeta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 0%),
-      color-mix(in srgb, var(--accent) 10%, transparent),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-  .tarjeta:hover::after {
-    opacity: 1;
-  }
-  /* Borde iluminado bajo el puntero: un anillo de 1px recortado con máscara. */
-  .tarjeta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    padding: 1px;
-    border-radius: inherit;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 70%);
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-  .tarjeta:hover::before {
-    opacity: 1;
-  }
-  .tarjeta-media :global(.medio) {
-    transition: scale 0.8s var(--ease);
-  }
-  .tarjeta:hover .tarjeta-media :global(.medio) {
-    scale: 1.035;
-  }
-  .tarjeta-grande {
-    grid-column: span 6;
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-  }
-  .tarjeta-media {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .tarjeta-grande .tarjeta-media {
-    aspect-ratio: auto;
-    min-height: 340px;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
-  .tarjeta-cuerpo {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px 24px 24px;
-    flex: 1;
-  }
-  .tarjeta-grande .tarjeta-cuerpo {
-    justify-content: center;
-    padding: 32px;
-  }
-  .tarjeta h3 {
-    font-size: 1.25rem;
-  }
-  .tarjeta-grande h3 {
-    font-size: 1.6rem;
-  }
-  .tarjeta-cuerpo > p:not(.mono) {
-    color: var(--muted);
-  }
-  .tarjeta-enlaces {
-    display: flex;
-    gap: 18px;
-    margin-top: auto;
-    padding-top: 6px;
-  }
-  .tarjeta-enlaces a {
+  /* Portada */
+  .portada {
+    padding-top: clamp(72px, 12vh, 140px);
+    padding-bottom: clamp(64px, 10vh, 112px);
+  }
+  .estado {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 500;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
+  }
+  .portada h1 {
+    font-size: clamp(2.4rem, 6.4vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.048em;
+    max-width: 19ch;
+    text-wrap: balance;
+  }
+  .tenue {
+    color: var(--tenue);
+  }
+  .portada-pie {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px 64px;
+    margin-top: clamp(40px, 6vh, 64px);
+  }
+  .portada-pie p {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+  }
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 24px;
     font-size: 15px;
-    color: var(--accent);
-    text-decoration: none;
   }
-  .tarjeta-enlaces a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .tarjeta-enlaces svg {
-    width: 16px;
-    height: 16px;
-    transition: translate 0.3s var(--ease);
-  }
-  .tarjeta-enlaces a:hover svg {
-    translate: 2px -2px;
-  }
-  @media (max-width: 880px) {
-    .tarjeta,
-    .tarjeta-grande {
-      grid-column: span 6;
-    }
-    .tarjeta-grande {
-      display: flex;
-    }
-    .tarjeta-grande .tarjeta-media {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .tarjeta-grande .tarjeta-cuerpo {
-      padding: 22px 24px 24px;
+  @media (max-width: 760px) {
+    .portada-pie {
+      grid-template-columns: 1fr;
     }
   }
 
-  /* Otros proyectos: dos columnas, sin tarjetas */
-  .otros-titulo {
-    font-size: 1.25rem;
-    margin: 64px 0 20px;
+  /* Encabezado de sección: etiqueta a la izquierda, dato a la derecha, línea debajo. */
+  .cabeza-seccion > * {
+    line-height: 1;
   }
+  .cabeza-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Índice de proyectos */
+  .trabajo {
+    padding-bottom: 40px;
+  }
+  .indice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lista li + li {
+    border-top: 1px solid var(--line);
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: baseline;
+    padding: 26px 0 24px;
+    text-decoration: none;
+  }
+  .fila:focus-visible {
+    outline-offset: -2px;
+  }
+  .num {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .nombre {
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    width: fit-content;
+    transition: color 0.3s ease;
+  }
+  .tipo {
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .flecha {
+    align-self: center;
+    color: var(--text);
+    opacity: 0;
+    translate: -8px 0;
+    transition:
+      opacity 0.3s ease,
+      translate 0.45s var(--ease);
+  }
+  .flecha svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+  .resumen {
+    grid-column: 2 / 4;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+  .fila-medio {
+    display: none;
+  }
+  .fila.activa .flecha {
+    opacity: 1;
+    translate: 0 0;
+  }
+  /* Con puntero, mientras se recorre la lista, las filas que no se miran se apagan. */
+  @media (hover: hover) and (pointer: fine) {
+    .lista:hover .fila:not(.activa) .nombre {
+      color: var(--faint);
+    }
+  }
+
+  /* Panel: sigue al lector mientras recorre la lista. */
+  .panel {
+    position: sticky;
+    top: 92px;
+    padding-top: 26px;
+  }
+  .panel-marco {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+  .panel-medio {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 1.035;
+    transition:
+      opacity 0.4s ease,
+      scale 0.9s var(--ease);
+  }
+  .panel-medio.activo {
+    opacity: 1;
+    scale: 1;
+  }
+  .sin-transicion .panel-medio {
+    transition: none;
+  }
+  .panel-pie {
+    margin-top: 14px;
+    font-size: 12px;
+    min-height: 1.6em;
+  }
+  @media (min-width: 1024px) {
+    .panel-medio {
+      view-transition-name: var(--vt);
+    }
+  }
+
+  /* En pantallas angostas no hay panel: cada fila lleva su propio video. */
+  @media (max-width: 1023px) {
+    .indice {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      display: none;
+    }
+    .fila {
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      padding: 28px 0 30px;
+    }
+    .fila-medio {
+      display: block;
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      outline: 1px solid var(--line);
+      outline-offset: -1px;
+      margin-bottom: 14px;
+      view-transition-name: var(--vt);
+    }
+    .flecha {
+      display: none;
+    }
+    .resumen {
+      grid-column: 2 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .tipo {
+      grid-column: 2 / -1;
+      grid-row: 3;
+    }
+    .resumen {
+      grid-row: 4;
+    }
+  }
+
+  /* Bloques de texto: etiqueta a la izquierda y contenido a la derecha. */
+  .bloque {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 24px 56px;
+    padding-top: clamp(72px, 10vw, 120px);
+  }
+  .bloque > .etiqueta {
+    padding-top: 6px;
+  }
+  @media (max-width: 860px) {
+    .bloque {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .otros {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 48px;
   }
   .otros li {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 13rem);
+    gap: 8px 32px;
+    padding: 18px 0;
     border-top: 1px solid var(--line);
   }
+  .otros li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
   .otros-nombre {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    text-decoration: none;
+    font-weight: 500;
     width: fit-content;
-  }
-  .otros-nombre:hover {
-    color: var(--accent);
-  }
-  .otros-nombre svg {
-    width: 16px;
-    height: 16px;
-    transition: translate 0.3s var(--ease);
-  }
-  .otros-nombre:hover svg {
-    translate: 2px -2px;
+    height: fit-content;
   }
   .otros p:not(.mono) {
     color: var(--muted);
+    font-size: 15px;
   }
-  @media (max-width: 768px) {
-    .otros {
+  @media (max-width: 760px) {
+    .otros li {
       grid-template-columns: 1fr;
     }
   }
 
-  /* Sobre mí */
   .sobre {
-    background: var(--surface);
-    border-block: 1px solid var(--line);
-  }
-  .sobre-fila {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 64px;
-    align-items: start;
+    gap: 32px;
+  }
+  .sobre-lead {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    max-width: 26ch;
+    text-wrap: balance;
   }
   .sobre-texto {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 16px;
     max-width: 62ch;
-  }
-  .sobre-texto p {
     color: var(--muted);
-    font-size: 1.05rem;
   }
-  .formacion {
-    position: relative;
-    list-style: none;
+
+  /* Filas de datos: formación y habilidades. */
+  .filas-datos {
+    margin: 8px 0 0;
+  }
+  .filas-datos > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    gap: 4px 32px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .filas-datos > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .filas-datos dt {
+    font-weight: 500;
+  }
+  .filas-datos dd {
     margin: 0;
-    padding: 0 0 0 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  /* La línea de tiempo: se dibuja de arriba abajo al aparecer. */
-  .formacion::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(var(--accent), var(--line) 70%);
-    transform-origin: top;
-  }
-  .formacion li {
-    position: relative;
-  }
-  .formacion li::before {
-    content: '';
-    position: absolute;
-    left: -27px;
-    top: 7px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 2px solid var(--accent);
-  }
-  .formacion h3 {
-    font-size: 1.05rem;
-  }
-  .formacion p:not(.mono) {
     color: var(--muted);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .formacion:not(.visible)::before {
-      scale: 1 0;
-    }
-    :global(.js) .formacion:not(.visible) li {
-      opacity: 0;
-    }
-    :global(.js) .formacion:not(.visible) li::before {
-      scale: 0;
-    }
-    .formacion.visible::before {
-      transition: scale 1.2s var(--ease);
-    }
-    .formacion.visible li {
-      animation: revelar 0.7s var(--ease) calc(0.15s + var(--n) * 0.22s) both;
-    }
-    .formacion.visible li::before {
-      transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--n) * 0.22s);
-    }
+  .filas-datos > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem) minmax(0, 11rem);
   }
-  @media (max-width: 880px) {
-    .sobre-fila {
+  .filas-datos dd.mono {
+    text-align: right;
+  }
+  .habilidades > div {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  }
+  @media (max-width: 640px) {
+    .filas-datos > div,
+    .habilidades > div {
       grid-template-columns: 1fr;
-      gap: 40px;
+    }
+    .filas-datos dd.mono {
+      text-align: left;
     }
   }
 
-  /* Habilidades: 4 grupos */
-  .habilidades {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    margin-top: 32px;
+  .contacto {
+    padding-bottom: clamp(80px, 12vw, 140px);
   }
-  .habilidad h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 12px;
+  .contacto-lead {
+    color: var(--muted);
+    max-width: 48ch;
+    margin-bottom: 28px;
   }
-  .habilidad ul {
+  .correo {
+    display: inline-block;
+    font-size: clamp(1.9rem, 5.2vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    word-break: break-all;
+    background-size: 100% 1px;
+    padding-bottom: 6px;
+  }
+  .correo:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  .redes {
     list-style: none;
-    margin: 0;
+    margin: 36px 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-  .habilidad li {
-    font-size: 14px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--text);
-    transition:
-      translate 0.25s var(--ease),
-      box-shadow 0.25s ease;
-  }
-  .habilidad li:hover {
-    translate: 0 -2px;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
-  }
-  /* Las etiquetas salen una tras otra cuando aparece su grupo. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .habilidad:not(.visible) li {
-      opacity: 0;
-    }
-    .habilidad:global(.visible) li {
-      animation: etiqueta 0.5s var(--ease) calc(var(--retraso, 0ms) + 0.2s + var(--n) * 0.05s) both;
-    }
-  }
-  @keyframes etiqueta {
-    from {
-      opacity: 0;
-      translate: 0 8px;
-      scale: 0.92;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
-    }
-  }
-  @media (max-width: 880px) {
-    .habilidades {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (max-width: 520px) {
-    .habilidades {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Contacto */
-  .contacto {
-    padding-bottom: 104px;
-  }
-  .correo {
-    display: inline;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--accent);
-    text-decoration: none;
-    word-break: break-all;
-    /* Subrayado que se dibuja de izquierda a derecha. */
-    background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
-    padding-bottom: 4px;
-    transition: background-size 0.5s var(--ease);
-  }
-  .correo:hover {
-    background-size: 100% 2px;
-  }
-  .contacto-botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .pie {
-    border-top: 1px solid var(--line);
-    padding: 28px 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .pie-fila {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 28px;
   }
 </style>

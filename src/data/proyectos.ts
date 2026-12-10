@@ -1,15 +1,32 @@
-/** Proyectos que se muestran en el portafolio. */
+/** Proyectos que se muestran en el portafolio y en sus páginas de detalle. */
 
 export interface Media {
-  /** Ruta sin extensión de un video (mp4 + webm + jpg de portada) o de una imagen. */
+  /** Ruta sin extensión de un video (mp4 + webm + jpg de portada) o ruta completa de una imagen. */
   src: string;
   tipo: 'video' | 'imagen';
   alt: string;
 }
 
+export interface Punto {
+  titulo: string;
+  texto: string;
+}
+
 export interface Proyecto {
+  slug: string;
   nombre: string;
+  /** Qué clase de proyecto es, en dos o tres palabras. */
+  tipo: string;
+  año: string;
+  rol: string;
+  /** Una línea para el índice. */
   resumen: string;
+  /** El párrafo que abre la página del proyecto. */
+  intro: string;
+  /** Decisiones técnicas: lo que vale la pena contar en una entrevista. */
+  puntos: Punto[];
+  /** Cómo se comprobó que funciona. */
+  pruebas: string;
   tecnologias: string[];
   demo?: string;
   codigo: string;
@@ -18,64 +35,261 @@ export interface Proyecto {
 
 export const destacados: Proyecto[] = [
   {
+    slug: 'umbral',
     nombre: 'Umbral',
-    resumen:
-      'Juego de acción en pixel art para el navegador. Lo desarrollo con otro programador: revisamos cada cambio por pull request y el despliegue se hace solo cuando pasan las pruebas.',
+    tipo: 'Juego de acción',
+    año: '2026',
+    rol: 'Diseño, código, arte y pruebas, con un colaborador',
+    resumen: 'Acción por oleadas en pixel art: aguantar la noche en un bosque maldito con un farol que se apaga.',
+    intro:
+      'Un cazador con un farol aguanta diez minutos de noche en un bosque maldito. La luz es el recurso central: se gasta, y sin aceite el bosque se te viene encima a oscuras. Tiene cinco personajes, cinco armas con ocho niveles, un mercader, dos jefes y mejoras permanentes entre partidas. Se juega en computador y en celular.',
+    puntos: [
+      {
+        titulo: 'La lógica no depende del motor',
+        texto:
+          'Todo lo que decide la partida (daño, oleadas, mejoras, topes) vive en un módulo de TypeScript que no importa Phaser. Se prueba con Vitest en milisegundos, y la escena solo dibuja lo que la lógica decide.',
+      },
+      {
+        titulo: 'Ninguna combinación rompe el juego',
+        texto:
+          'Daño, velocidad, recargas y armadura tienen topes. Una prueba recorre todas las combinaciones de personaje, mejoras, reliquias y Altar, y comprueba que ninguna se sale de los límites.',
+      },
+      {
+        titulo: 'Un bot que juega para ajustar la dificultad',
+        texto:
+          'Con un parámetro en la URL, un bot juega la noche a seis veces la velocidad normal. Un script simula varias noches y resume hasta dónde llega en cada minuto, así que la dificultad se ajusta con datos y no a ojo.',
+      },
+      {
+        titulo: 'Arte hecho en código',
+        texto: 'Los sprites son mapas de píxeles escritos en el código y las texturas se generan al arrancar. El juego no descarga ninguna imagen.',
+      },
+    ],
+    pruebas:
+      'Vitest para la lógica y Playwright en escritorio y celular. Lo desarrollo con otro programador: cada cambio entra por pull request revisado, y la publicación en GitHub Pages solo corre si pasan todas las pruebas.',
     tecnologias: ['Phaser 4', 'TypeScript', 'Vitest', 'Playwright', 'GitHub Actions'],
     demo: 'https://jdmahecha1.github.io/umbral/',
     codigo: 'https://github.com/jdmahecha1/umbral',
     media: { src: '/media/umbral', tipo: 'video', alt: 'Partida de Umbral: el cazador ataca con la hoz a una horda en un bosque oscuro' },
   },
   {
+    slug: 'la-80',
+    nombre: 'La 80',
+    tipo: 'Juego de terror 3D',
+    año: '2026',
+    rol: 'Historia, código, arte y sonido',
+    resumen: 'Terror en primera persona en una bomba de gasolina de carretera, con un filtro propio de consola vieja.',
+    intro:
+      'Tu primera noche cubriendo el turno de tu papá en una bomba de gasolina del kilómetro 80 de una carretera de montaña. Él te dejó un cuaderno con cuatro reglas, y por esa vía anda desde hace años un carro blanco sin placas. Lo que decidas con cada persona que llega cambia cómo termina la noche. Hay cuatro finales.',
+    puntos: [
+      {
+        titulo: 'Un filtro de consola vieja en GLSL',
+        texto:
+          'Baja resolución, pocos colores con tramado, grano, viñeta y el temblor de vértices de las consolas de los noventa, escritos como un shader propio de posproceso sobre Three.js.',
+      },
+      {
+        titulo: 'Todo se genera en código',
+        texto:
+          'La bomba, los carros y las personas se arman con geometría, las texturas se pintan en canvas, y el viento, las voces, el teléfono y el latido se sintetizan con Web Audio.',
+      },
+      {
+        titulo: 'La historia avanza con lo que haces',
+        texto:
+          'Atender en el surtidor, bajar la reja o prender la planta en el apagón son tareas del mundo, no botones de un menú. Un grafo de nodos, separado de la escena, decide qué pasa después.',
+      },
+      {
+        titulo: 'Sustos con causa y efecto',
+        texto: 'Cada susto responde a algo que hiciste, en el momento en que lo hiciste. Si abres la reja a quien no debías, lo sabes de inmediato.',
+      },
+    ],
+    pruebas:
+      'Las pruebas recorren miles de noches al azar para comprobar que todas llegan a un final y que los cuatro se pueden alcanzar. Antes de publicar, Playwright juega la noche completa en un navegador real.',
+    tecnologias: ['Three.js', 'TypeScript', 'GLSL', 'Web Audio', 'Vitest', 'Playwright'],
+    demo: 'https://jdmahecha1.github.io/la-80/',
+    codigo: 'https://github.com/jdmahecha1/la-80',
+    media: { src: '/media/la-80', tipo: 'video', alt: 'Saliendo de noche de la tienda de la bomba hacia los surtidores, donde está parqueado un camión de leche' },
+  },
+  {
+    slug: 'fiado',
     nombre: 'Fiado',
-    resumen:
-      'El cuaderno de fiados de la tienda de barrio en el celular: quién debe, cuánto y desde cuándo, con un recordatorio por WhatsApp. Se instala como app, funciona sin internet y los datos no salen del teléfono.',
-    tecnologias: ['React', 'TypeScript', 'IndexedDB', 'PWA', 'Vitest', 'Playwright'],
+    tipo: 'App web instalable',
+    año: '2026',
+    rol: 'Diseño, código y pruebas',
+    resumen: 'El cuaderno de fiados de la tienda de barrio en el celular, sin internet y sin servidor.',
+    intro:
+      'En las tiendas de barrio el fiado se lleva en un cuaderno. Fiado lo pasa al celular: quién debe, cuánto y desde cuándo, abonos en efectivo o por Nequi y un recordatorio por WhatsApp con el saldo exacto. Se instala como app, funciona sin conexión y los datos nunca salen del teléfono.',
+    puntos: [
+      {
+        titulo: 'Sin servidor, a propósito',
+        texto:
+          'Los datos viven en IndexedDB y un service worker deja la app lista sin internet. No hay cuentas ni costo, y la app nunca se cae porque no hay nada que se pueda caer.',
+      },
+      {
+        titulo: 'Escribir plata como la gente la dice',
+        texto:
+          'Un lector de valores entiende «12.500», «20 mil», «2k» o «1,5 millones». Lo cubren pruebas basadas en propiedades con fast-check, que prueban miles de entradas al azar.',
+      },
+      {
+        titulo: 'Un respaldo dañado no borra nada',
+        texto:
+          'El respaldo se descarga como archivo y, antes de cargarlo, se valida completo: ids repetidos, abonos de clientes que no existen, valores imposibles. Si algo falla, se explica por qué y el cuaderno actual queda intacto.',
+      },
+      {
+        titulo: 'El trato importa',
+        texto: 'El recordatorio respeta cómo se le dice a cada cliente: «Hola, Doña Marta», no «Hola, Doña».',
+      },
+    ],
+    pruebas:
+      'Pruebas de la lógica con Vitest y de punta a punta con Playwright en escritorio y en un Pixel 7, incluida una que corta internet y comprueba que la app sigue funcionando con sus datos.',
+    tecnologias: ['React', 'TypeScript', 'IndexedDB', 'PWA', 'Vitest', 'fast-check', 'Playwright'],
     demo: 'https://jdmahecha1.github.io/fiado/',
     codigo: 'https://github.com/jdmahecha1/fiado',
     media: { src: '/media/fiado', tipo: 'video', alt: 'Tres celulares con Fiado: la lista de quién debe, la cuenta de Don Jairo y un abono de 20 mil por Nequi' },
   },
   {
+    slug: 'parques',
     nombre: 'Parqués online',
-    resumen: 'El parqués colombiano contra bots o con amigos en línea. El mismo motor de reglas valida las jugadas en el navegador y en el servidor.',
-    tecnologias: ['React', 'TypeScript', 'Supabase'],
+    tipo: 'Juego en línea',
+    año: '2026',
+    rol: 'Diseño, código, base de datos y pruebas',
+    resumen: 'El parqués colombiano contra bots o con amigos en línea, con un árbitro en el servidor que no se deja hacer trampa.',
+    intro:
+      'El juego de mesa colombiano en el navegador: contra bots, con amigos en el mismo aparato o en línea con un código de sala. No pide cuentas ni datos personales, y se juega con teclado y lector de pantalla.',
+    puntos: [
+      {
+        titulo: 'Un motor de reglas, dos árbitros',
+        texto:
+          'Las reglas son un módulo de TypeScript puro, sin DOM ni azar. El navegador lo usa para jugar sin conexión y el servidor usa el mismo archivo para arbitrar las partidas en línea, así que nunca se pueden contradecir.',
+      },
+      {
+        titulo: 'El servidor no se deja engañar',
+        texto:
+          'En línea, los dados se tiran en el servidor y cada jugada se valida con el motor antes de guardarla. El navegador solo pide: nunca envía un tablero ni el valor de un dado.',
+      },
+      {
+        titulo: 'Base de datos cerrada al público',
+        texto:
+          'Row Level Security activo y sin políticas, y privilegios revocados a los roles públicos: la clave pública no puede leer ni escribir una sola fila. Solo la Edge Function toca los datos.',
+      },
+      {
+        titulo: 'Tiempo real sin confiar en el tiempo real',
+        texto:
+          'Los mensajes del canal en vivo solo avisan que hay una versión nueva. Cada cliente le pide el estado al árbitro, así que un mensaje falso cuesta una petición de más, nunca un tablero falso.',
+      },
+    ],
+    pruebas:
+      'Unas 350 pruebas: unitarias, basadas en propiedades con fast-check, cientos de partidas completas entre bots, la API del árbitro y los componentes. Cada color tiene también una forma, para personas daltónicas.',
+    tecnologias: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'PostgreSQL', 'fast-check'],
     demo: 'https://jdmahecha1.github.io/parques/',
     codigo: 'https://github.com/jdmahecha1/parques',
     media: { src: '/media/parques', tipo: 'video', alt: 'Partida de parqués entre cuatro jugadores' },
   },
   {
+    slug: 'turnos',
     nombre: 'Turnos',
-    resumen: 'Reservas en línea para negocios pequeños. La base de datos no deja que dos personas tomen el mismo horario.',
-    tecnologias: ['Next.js', 'Supabase', 'PostgreSQL'],
+    tipo: 'App web',
+    año: '2026',
+    rol: 'Diseño, código y base de datos',
+    resumen: 'Reservas en línea para negocios pequeños, donde la base de datos no deja que dos personas tomen el mismo horario.',
+    intro:
+      'El cliente elige servicio, día y hora libre en tres pasos desde el celular, y el dueño tiene un panel con sus citas, servicios y horarios. Lo interesante está debajo: la base de datos misma garantiza que nunca haya dos reservas en el mismo horario.',
+    puntos: [
+      {
+        titulo: 'Cero reservas dobles, incluso al mismo tiempo',
+        texto:
+          'Una restricción EXCLUDE de PostgreSQL sobre el rango de cada cita rechaza los cruces. Si dos personas eligen el mismo horario en el mismo milisegundo, la base de datos se queda con una y la otra recibe un aviso con los horarios actualizados.',
+      },
+      {
+        titulo: 'Seguridad en cada tabla',
+        texto:
+          'Row Level Security en todas las tablas: un visitante ve servicios y horarios, nunca el nombre ni el teléfono de otro cliente. El dueño solo ve lo suyo, y puede cancelar una cita pero no moverla.',
+      },
+      {
+        titulo: 'La lógica de reservas vive en la base de datos',
+        texto:
+          'Las funciones que calculan y validan los horarios libres están en un esquema privado, detrás de envoltorios mínimos. La app nunca usa la clave de servicio, y el asesor de seguridad de Supabase reporta cero problemas.',
+      },
+      {
+        titulo: 'Pruebas de base de datos sin Docker',
+        texto:
+          'Las migraciones reales corren en PGlite, PostgreSQL compilado a WebAssembly, dentro de Vitest. Las pruebas cambian de rol para comprobar cada política de seguridad.',
+      },
+    ],
+    pruebas: 'Las políticas de seguridad se prueban en cada commit, y se verificaron también contra la API en vivo con la clave pública.',
+    tecnologias: ['Next.js 16', 'TypeScript', 'Supabase', 'PostgreSQL', 'PGlite', 'Vercel'],
     demo: 'https://turnos-delta-six.vercel.app',
     codigo: 'https://github.com/jdmahecha1/turnos',
     media: { src: '/media/turnos.webp', tipo: 'imagen', alt: 'Página de inicio de Turnos' },
   },
   {
-    nombre: 'Crónicas',
-    resumen: 'La historia de seis sagas de videojuegos sin spoilers: marcas hasta dónde jugaste y lo demás queda oculto.',
-    tecnologias: ['Astro', 'React', 'TypeScript'],
-    demo: 'https://jdmahecha1.github.io/cronicas/',
-    codigo: 'https://github.com/jdmahecha1/cronicas',
-    media: { src: '/media/cronicas', tipo: 'video', alt: 'Marcando el progreso en una saga de Crónicas' },
-  },
-  {
+    slug: 'ultimo-bus',
     nombre: 'Último Bus',
-    resumen:
-      'Juego narrativo corto: la última noche de un conductor de bus bajo la lluvia, con siete pasajeros y cuatro finales. El arte y el sonido se generan en código, y las pruebas juegan la noche completa antes de publicar.',
-    tecnologias: ['Phaser 4', 'TypeScript', 'Web Audio', 'Playwright'],
+    tipo: 'Juego narrativo',
+    año: '2026',
+    rol: 'Historia, código, arte y sonido',
+    resumen: 'La última noche de un conductor de bus bajo la lluvia: siete pasajeros, decisiones con reloj y cuatro finales.',
+    intro:
+      'Don Efraín maneja por última vez la ruta 14. Llueve, son las 11:10 de la noche y todavía hay gente en los paraderos. Cada pasajero trae su propia noche encima, y lo que decidas con cada uno cambia cómo termina la vuelta. Se juega en 20 a 30 minutos, en computador o celular.',
+    puntos: [
+      {
+        titulo: 'La historia es un grafo con pruebas',
+        texto:
+          'Diálogos y decisiones son nodos en un módulo separado de la escena. Las pruebas recorren miles de caminos al azar y comprueban que todos llegan a un final.',
+      },
+      {
+        titulo: 'El reloj corre',
+        texto: 'Cada desvío cuesta minutos y no todo el mundo puede esperar. El tiempo es la presión que hace pesar cada decisión.',
+      },
+      {
+        titulo: 'Sonido sintetizado',
+        texto:
+          'La lluvia, el motor, la puerta neumática, una voz distinta para cada personaje y una guitarra de cuerda pulsada para la música del final se generan en el navegador con Web Audio.',
+      },
+      {
+        titulo: 'Nada se descarga',
+        texto: 'La ciudad, el bus, los pasajeros y la lluvia se dibujan en código.',
+      },
+    ],
+    pruebas: 'Pruebas de la historia con Vitest y pruebas de punta a punta con Playwright que juegan la noche completa en escritorio y celular antes de publicar.',
+    tecnologias: ['Phaser 4', 'TypeScript', 'Web Audio', 'Vitest', 'Playwright'],
     demo: 'https://jdmahecha1.github.io/ultimo-bus/',
     codigo: 'https://github.com/jdmahecha1/ultimo-bus',
     media: { src: '/media/ultimo-bus', tipo: 'video', alt: 'El bus de la ruta 14 llega bajo la lluvia a la plaza de mercado, donde espera una pasajera' },
   },
   {
-    nombre: 'La 80',
-    resumen:
-      'Terror corto en primera persona: la primera noche cubriendo el turno de tu papá en una bomba de gasolina de carretera, con un cuaderno de reglas y cuatro finales. La bomba, los carros y el sonido se generan en código, con un filtro propio de consola vieja.',
-    tecnologias: ['Three.js', 'TypeScript', 'GLSL', 'Web Audio', 'Playwright'],
-    demo: 'https://jdmahecha1.github.io/la-80/',
-    codigo: 'https://github.com/jdmahecha1/la-80',
-    media: { src: '/media/la-80', tipo: 'video', alt: 'Saliendo de noche de la tienda de la bomba hacia los surtidores, donde está parqueado un camión de leche' },
+    slug: 'cronicas',
+    nombre: 'Crónicas',
+    tipo: 'Sitio web',
+    año: '2026',
+    rol: 'Diseño, contenido y código',
+    resumen: 'La historia de seis sagas de videojuegos sin spoilers: marcas hasta dónde jugaste y lo demás queda en la niebla.',
+    intro:
+      'Línea de tiempo, personajes y mapa de relaciones de seis sagas de videojuegos. Marcas el último capítulo que terminaste en cada juego y todo lo que viene después queda oculto. Sin cuentas ni servidor: la partida vive en el navegador.',
+    puntos: [
+      {
+        titulo: 'El spoiler no se desenfoca, se omite',
+        texto: 'El texto protegido sale dentro de un template inerte y solo se inserta en la página cuando corresponde. Sin JavaScript, sigue oculto.',
+      },
+      {
+        titulo: 'Spoilers por la puerta de atrás',
+        texto:
+          'Los nombres de las etapas, las relaciones entre personajes y hasta el título de la pestaña pueden adelantar la historia. Cada uno espera a que el jugador llegue ahí.',
+      },
+      {
+        titulo: 'Un grafo que no se mueve',
+        texto:
+          'Las posiciones del mapa de relaciones se calculan al compilar, con todas las relaciones y una semilla fija. Revelar una conexión no reacomoda el mapa ni delata cuántas faltan.',
+      },
+      {
+        titulo: 'El contenido se valida al compilar',
+        texto: 'Las sagas están en JSON validado con Zod. Una referencia rota o una etapa que no existe hace fallar la compilación con el motivo.',
+      },
+    ],
+    pruebas:
+      'El contraste WCAG AA de cada paleta se verifica en pruebas, y Playwright comprueba en el navegador que la política de seguridad de contenido no tenga violaciones. Son 79 páginas estáticas en GitHub Pages.',
+    tecnologias: ['Astro', 'React', 'TypeScript', 'Zod', 'd3-force', 'Playwright'],
+    demo: 'https://jdmahecha1.github.io/cronicas/',
+    codigo: 'https://github.com/jdmahecha1/cronicas',
+    media: { src: '/media/cronicas', tipo: 'video', alt: 'Marcando el progreso en una saga de Crónicas' },
   },
 ];
 
