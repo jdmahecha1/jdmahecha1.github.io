@@ -29,11 +29,56 @@ export interface Proyecto {
   pruebas: string;
   tecnologias: string[];
   demo?: string;
-  codigo: string;
+  /** Texto del enlace a la demo; por defecto «Abrir». */
+  demoTexto?: string;
+  /** Sin código, la página dice «Código privado» (juegos comerciales). */
+  codigo?: string;
   media: Media;
 }
 
 export const destacados: Proyecto[] = [
+  {
+    slug: 'la-80-capitulo-1',
+    nombre: 'La 80: capítulo 1',
+    tipo: 'Juego de terror para PC',
+    año: '2026',
+    rol: 'Historia, código, arte y sonido',
+    resumen: 'La 80 rehecha en Godot como juego por capítulos. El primero ya se descarga en itch.io.',
+    intro:
+      'Daniela cubre el turno de noche de su papá en una bomba de gasolina de carretera. Él le dejó un cuaderno con reglas: cerrar la reja a la una, no venderle al carro blanco sin placas, no contestar el teléfono a las 3:10. Es la versión completa de La 80, pensada en cuatro capítulos. El primero dura de 12 a 15 minutos, tiene cuatro finales y está publicado para medir si vale la pena seguir.',
+    puntos: [
+      {
+        titulo: 'De Three.js a Godot',
+        texto:
+          'La versión web sirvió para probar la idea. Para un juego por capítulos pasé a Godot 4: escenas y scripts en texto que se versionan bien, física con Jolt y un solo ejecutable para Windows. La meta es 60 FPS en un portátil con 8 GB de RAM.',
+      },
+      {
+        titulo: 'El look de PlayStation 1, hecho a mano',
+        texto:
+          'El juego se dibuja a un tercio de la resolución y se escala sin suavizado. Encima va un shader propio con tramado de 24 niveles, grano y viñeta, y los materiales hacen temblar los vértices como en las consolas de los noventa.',
+      },
+      {
+        titulo: 'La noche vive en datos',
+        texto:
+          'Visitas, diálogos, decisiones y finales están en un motor de historia separado de la escena. El escenario solo escucha y actúa, así que agregar una visita o un susto no obliga a tocar el código del mundo.',
+      },
+      {
+        titulo: 'Sonido grabado y sintetizado',
+        texto:
+          'Los carros, los perros, la reja y la lluvia son grabaciones de dominio público que recorté con un script propio. Lo que no existe grabado, como las voces, el tono del teléfono y el bolero del radio, se sintetiza en el juego.',
+      },
+    ],
+    pruebas:
+      '134 pruebas automáticas con GUT. Una de ellas juega la noche como lo haría una persona: camina con el teclado, apunta con la mira, se distrae y se equivoca, para encontrar lo que una prueba perfecta no ve.',
+    tecnologias: ['Godot 4', 'GDScript', 'Shaders', 'Jolt', 'GUT', 'Python'],
+    demo: 'https://toriikarii.itch.io/la-80',
+    demoTexto: 'Descargar en itch.io',
+    media: {
+      src: '/media/la-80-godot',
+      tipo: 'video',
+      alt: 'Llegando de noche a la bomba, donde espera el carro blanco; una niña pide que le abran la reja; en el apagón, una silueta se asoma por la ventana',
+    },
+  },
   {
     slug: 'umbral',
     nombre: 'Umbral',
@@ -77,7 +122,7 @@ export const destacados: Proyecto[] = [
     tipo: 'Juego de terror 3D',
     año: '2026',
     rol: 'Historia, código, arte y sonido',
-    resumen: 'Terror en primera persona en una bomba de gasolina de carretera, con un filtro propio de consola vieja.',
+    resumen: 'La primera versión, para el navegador: terror en primera persona en una bomba de gasolina, con un filtro propio de consola vieja.',
     intro:
       'Tu primera noche cubriendo el turno de tu papá en una bomba de gasolina del kilómetro 80 de una carretera de montaña. Él te dejó un cuaderno con cuatro reglas, y por esa vía anda desde hace años un carro blanco sin placas. Lo que decidas con cada persona que llega cambia cómo termina la noche. Hay cuatro finales.',
     puntos: [
