@@ -80,6 +80,49 @@ export const destacados: Proyecto[] = [
     },
   },
   {
+    slug: 'wikimuseo',
+    nombre: 'Wikimuseo',
+    tipo: 'Museo 3D en el navegador',
+    año: '2026',
+    rol: 'Diseño, código y pruebas',
+    resumen: 'Un museo 3D sin final hecho con Wikipedia: cada artículo es una sala y cada enlace es una puerta.',
+    intro:
+      'Se camina en primera persona por un museo que se arma solo con Wikipedia. Cada artículo es una sala: sus imágenes cuelgan en las paredes con su pie de foto, el resumen va en un atril y cada sección tiene su placa. Los enlaces son puertas que llevan a la sala de otro artículo, así que el recorrido no se acaba. Funciona en siete idiomas y se recorre en computador.',
+    puntos: [
+      {
+        titulo: 'Un museo infinito con dos salas en memoria',
+        texto:
+          'Solo existen la sala actual y la vecina hacia la que se camina. Al cruzar una puerta, la sala nueva pasa al origen y la anterior se libera. Una prueba va y vuelve entre salas y comprueba que la cantidad de geometrías y texturas no crece.',
+      },
+      {
+        titulo: 'La sala se diseña con lo que trae el artículo',
+        texto:
+          'El largo de la sala depende de cuántas imágenes, secciones y enlaces tiene el artículo. La primera imagen va al centro del muro del fondo, los cuadros se reparten en las paredes y las puertas siguen el orden en que aparecen los enlaces en el texto.',
+      },
+      {
+        titulo: 'Respeto por la API y por las licencias',
+        texto:
+          'Cada sala cuesta cuatro peticiones a la API pública de Wikipedia, con cola, caché y pausa cuando el servidor pide esperar. Cada cuadro muestra el autor y la licencia de Commons, y los archivos de uso no libre no se exhiben.',
+      },
+      {
+        titulo: 'Pensado para un portátil de 8 GB',
+        texto:
+          'Muros, pisos y molduras se fusionan en pocas mallas, las texturas del edificio se comparten entre salas y las imágenes se decodifican fuera del hilo principal. Armar una sala se reparte en varios cuadros para que el movimiento no se trabe.',
+      },
+    ],
+    pruebas:
+      '40 pruebas con Vitest sobre respuestas reales de Wikipedia grabadas, la disposición de las salas, las colisiones y el recorrido. Playwright camina de puerta en puerta en un navegador real sin salir a la red, y la publicación en GitHub Pages solo corre si todo pasa.',
+    tecnologias: ['Three.js', 'TypeScript', 'API de Wikipedia', 'Vitest', 'Playwright', 'GitHub Actions'],
+    demo: 'https://jdmahecha1.github.io/wikimuseo/',
+    demoTexto: 'Recorrer el museo',
+    codigo: 'https://github.com/jdmahecha1/wikimuseo',
+    media: {
+      src: '/media/wikimuseo',
+      tipo: 'video',
+      alt: 'Recorrido por la sala del artículo Faro, con fotos de faros en las paredes, hasta cruzar una puerta hacia la sala de otro faro',
+    },
+  },
+  {
     slug: 'umbral',
     nombre: 'Umbral',
     tipo: 'Juego de acción',
