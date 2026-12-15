@@ -7,15 +7,18 @@ import { destacados, otros } from '../data/proyectos';
 const correo = 'dm901919@gmail.com';
 const github = 'https://github.com/jdmahecha1';
 const linkedin = 'https://www.linkedin.com/in/juan-mahecha-4b4b80306';
+const itch = 'https://toriikarii.itch.io';
 const hojaDeVida = '/hoja-de-vida-juan-diego-mahecha.pdf';
+const cvIngles = '/cv-juan-diego-mahecha-en.pdf';
 const dos = (n: number) => String(n).padStart(2, '0');
 
 const habilidades = [
-  { grupo: 'Lenguajes', items: 'TypeScript, JavaScript, Python, SQL, PHP, GLSL' },
+  { grupo: 'Lenguajes', items: 'TypeScript, JavaScript, Python, GDScript, SQL, PHP, GLSL' },
+  { grupo: 'Juegos y gráficos', items: 'Godot 4, Three.js, Phaser, shaders, Web Audio' },
   { grupo: 'Web', items: 'React, Next.js, Astro, Node.js, Angular, PWA' },
-  { grupo: 'Juegos y gráficos', items: 'Phaser, Three.js, Godot, Web Audio, shaders' },
-  { grupo: 'Datos', items: 'PostgreSQL, Supabase, IndexedDB, MySQL' },
-  { grupo: 'Calidad', items: 'Vitest, Playwright, fast-check, pytest, GitHub Actions' },
+  { grupo: 'Datos', items: 'PostgreSQL, Supabase (RLS, Edge Functions, Realtime), IndexedDB, MySQL' },
+  { grupo: 'Calidad', items: 'Vitest, Playwright, pytest, GUT, fast-check, GitHub Actions' },
+  { grupo: 'Idiomas', items: 'Español nativo, inglés intermedio' },
 ];
 
 const formacion = [
@@ -30,7 +33,7 @@ const formacion = [
   descripcion="Portafolio de Juan Diego Mahecha: apps web y videojuegos, con pruebas de punta a punta. Aprendiz SENA en Análisis y Desarrollo de Software."
 >
   <section class="contenedor portada">
-    <p class="estado"><span class="punto" aria-hidden="true"></span> Disponible para la etapa productiva, en remoto</p>
+    <p class="estado"><span class="punto" aria-hidden="true"></span> Disponible ya para la etapa productiva · Remoto desde Colombia (UTC−5)</p>
     <h1>
       Apps web y videojuegos, <span class="tenue">de la base de datos al último sonido.</span>
     </h1>
@@ -42,6 +45,7 @@ const formacion = [
       <div class="acciones">
         <a class="boton" href="#trabajo">Ver trabajo <Icon name="ph:arrow-down" /></a>
         <a class="enlace" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a>
+        <a class="enlace" href={cvIngles} download hreflang="en" lang="en">CV in English <Icon name="ph:download-simple" /></a>
       </div>
     </div>
   </section>
@@ -123,6 +127,10 @@ const formacion = [
           Hago tanto aplicaciones web como juegos, y en los dos casos trabajo igual: la lógica separada de la interfaz, pruebas automáticas y
           publicación solo cuando todo pasa. En Umbral trabajo con otro desarrollador, revisando los cambios del otro por pull request.
         </p>
+        <p>
+          Mi proyecto más grande es La 80, un juego de terror en Godot pensado en cuatro capítulos. El primero ya está publicado en itch.io, y lo
+          uso para medir cómo lo recibe la gente antes de seguir.
+        </p>
         <p>Fuera del código también trabajé como ayudante de ruta en distribución de alimentos.</p>
       </div>
 
@@ -157,12 +165,17 @@ const formacion = [
   <section id="contacto" class="contenedor bloque contacto" aria-labelledby="titulo-contacto">
     <h2 id="titulo-contacto" class="etiqueta">Contacto</h2>
     <div>
-      <p class="contacto-lead">Si tu empresa recibe aprendices SENA con contrato de aprendizaje, me encantaría conversar. Respondo el mismo día.</p>
+      <p class="contacto-lead">
+        Busco la etapa productiva con contrato de aprendizaje, en remoto, en un estudio de videojuegos o un equipo de desarrollo web. Si tu
+        empresa recibe aprendices del SENA, me encantaría conversar. Respondo el mismo día.
+      </p>
       <a class="correo enlace" href={`mailto:${correo}`}>{correo}</a>
       <ul class="redes">
         <li><a class="enlace" href={linkedin}>LinkedIn <Icon name="ph:arrow-up-right" /></a></li>
         <li><a class="enlace" href={github}>GitHub <Icon name="ph:arrow-up-right" /></a></li>
+        <li><a class="enlace" href={itch}>itch.io <Icon name="ph:arrow-up-right" /></a></li>
         <li><a class="enlace" href={hojaDeVida} download>Hoja de vida <Icon name="ph:download-simple" /></a></li>
+        <li><a class="enlace" href={cvIngles} download hreflang="en" lang="en">CV in English <Icon name="ph:download-simple" /></a></li>
       </ul>
     </div>
   </section>
@@ -214,8 +227,9 @@ const formacion = [
   }
   .acciones {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    gap: 16px 24px;
     font-size: 15px;
   }
   @media (max-width: 760px) {
