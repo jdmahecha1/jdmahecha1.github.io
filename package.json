@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "compartir": "node scripts/compartir.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3"
   }
 }

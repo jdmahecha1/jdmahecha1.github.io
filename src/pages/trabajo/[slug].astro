@@ -20,7 +20,7 @@ const { proyecto: p, numero, siguiente } = Astro.props;
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base titulo={`${p.nombre} | Juan Diego Mahecha`} descripcion={p.resumen}>
+<Base titulo={`${p.nombre} | Juan Diego Mahecha`} descripcion={p.resumen} compartir={p.slug} imagenAlt={p.media.alt}>
   <article class="caso" data-proyecto={p.slug}>
     <header class="contenedor caso-cabeza">
       <a href="/#trabajo" class="volver enlace"><Icon name="ph:arrow-left" /> Todo el trabajo</a>
